@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>网易科创思维馆 · 英语水平智能测评</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:-apple-system,'PingFang SC','Noto Sans SC','Segoe UI',sans-serif;color:#1a1a2e;min-height:100vh;overflow-x:hidden;background:#f4f5f7}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;transition:all 0.25s ease}
+input,select{font-family:inherit;outline:none;border:2px solid #e0e0e0;background:#fff;padding:12px 18px;border-radius:10px;font-size:15px;color:#1a1a2e;width:100%;transition:all 0.25s ease}
+input:focus,select:focus{border-color:#E85D5D;box-shadow:0 0 0 4px rgba(232,93,93,0.08)}
+.hidden{display:none!important}
+
+/* ===== LAYOUT ===== */
+.screen{display:none;flex-direction:column;align-items:center;width:100%;min-height:100vh}
+.screen.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.fade-in{animation:fadeUp 0.45s ease forwards}
+
+/* ===== NAVBAR ===== */
+.navbar{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:100;border-bottom:1px solid rgba(0,0,0,0.05)}
+.navbar .brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:#1a1a2e}
+.navbar .brand .logo-dot{width:36px;height:36px;background:#E85D5D;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:800}
+.navbar .brand span{color:#636e72;font-weight:400;font-size:13px;margin-left:4px}
+
+/* ===== HERO ===== */
+.hero{width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:url('hero-bg.jpg') center/cover no-repeat;color:#fff;padding:80px 48px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(26,26,46,0.82) 0%,rgba(22,33,62,0.75) 50%,rgba(15,52,96,0.70) 100%);pointer-events:none;z-index:1}
+.hero *{position:relative;z-index:2}
+.hero .brand-hero{display:flex;align-items:center;gap:10px;margin-bottom:40px;font-size:14px;letter-spacing:2px;text-transform:uppercase;opacity:0.6}
+.hero .brand-hero .dot{width:28px;height:28px;background:#E85D5D;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+.hero h1{font-size:56px;font-weight:800;line-height:1.15;margin-bottom:20px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:#E85D5D}
+.hero .subtitle{font-size:18px;opacity:0.7;line-height:1.7;max-width:600px;margin-bottom:40px}
+.hero .stats{display:flex;gap:48px;margin-bottom:44px}
+.hero .stats .stat{font-size:14px;opacity:0.65}
+.hero .stats .stat strong{display:block;font-size:28px;color:#fff;opacity:1;margin-bottom:4px;font-weight:800}
+.hero .hero-btn{padding:18px 56px;border-radius:50px;background:#E85D5D;color:#fff;font-size:18px;font-weight:700;letter-spacing:1px;box-shadow:0 8px 32px rgba(232,93,93,0.35)}
+.hero .hero-btn:hover{transform:translateY(-3px);box-shadow:0 12px 48px rgba(232,93,93,0.45)}
+.hero .trust-badge{position:absolute;bottom:32px;font-size:13px;opacity:0.35;letter-spacing:1px}
+
+/* ===== CONTENT CARD ===== */
+.content-wrap{width:100%;max-width:720px;padding:96px 32px 48px;margin:0 auto;animation:fadeUp 0.45s ease}
+.section-card{background:#fff;border-radius:16px;padding:48px 44px;width:100%;box-shadow:0 2px 24px rgba(0,0,0,0.06)}
+.section-card .card-icon{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#E85D5D,#C0392B);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:30px;color:#fff;box-shadow:0 8px 32px rgba(232,93,93,0.2)}
+.section-title{font-size:26px;font-weight:800;text-align:center;margin-bottom:6px;letter-spacing:-0.3px}
+.section-sub{font-size:15px;color:#636e72;text-align:center;margin-bottom:32px;line-height:1.6}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#1a1a2e}
+
+.btn-primary{padding:14px 32px;border-radius:10px;background:linear-gradient(135deg,#E85D5D,#C0392B);color:#fff;font-size:16px;font-weight:700;letter-spacing:1px;box-shadow:0 4px 16px rgba(232,93,93,0.25);display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(232,93,93,0.3)}
+.btn-primary:disabled{opacity:0.4;transform:none;box-shadow:none;cursor:not-allowed}
+.btn-secondary{padding:14px 32px;border-radius:10px;background:#fff;color:#1a1a2e;font-size:15px;font-weight:600;border:2px solid #e0e0e0}
+.btn-secondary:hover{border-color:#E85D5D;color:#E85D5D}
+.btn-center{text-align:center;margin-top:24px}
+
+/* ===== REGISTRATION ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.form-full{grid-column:1/-1}
+
+.qr-area{text-align:center;padding:32px 0}
+.qr-area .qr-placeholder{width:180px;height:180px;background:#fff;border:2px dashed #d0d0d0;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:60px;color:#b2bec3}
+.qr-area p{font-size:15px;color:#636e72;margin-bottom:4px}
+.qr-area .hint{font-size:13px;color:#b2bec3;margin-bottom:16px}
+.qr-area .btn-scanned{padding:14px 40px;border-radius:50px;background:#E85D5D;color:#fff;font-size:16px;font-weight:600}
+
+/* ===== ENV CHECK ===== */
+.env-steps{width:100%;margin-bottom:24px;max-width:560px;margin-left:auto;margin-right:auto}
+.env-step{display:flex;align-items:center;gap:16px;padding:18px 22px;background:#fff;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,0.04);border:2px solid #e8e8e8;transition:all 0.3s ease}
+.env-step.done{border-color:#4CAF50;background:#f0faf0}
+.env-step.fail{border-color:#E85D5D;background:#fde8e8}
+.env-step.active{border-color:#E85D5D;box-shadow:0 0 0 4px rgba(232,93,93,0.08)}
+.env-step .step-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.env-step .step-num.pending{background:#f0f0f0;color:#b2bec3}
+.env-step .step-num.doing{background:#fde8e8;color:#C0392B}
+.env-step .step-num.done{background:#e8f5e9;color:#2E7D32}
+.env-step .step-num.fail{background:#fde8e8;color:#C0392B}
+.env-step .step-info{flex:1;font-size:15px;font-weight:600}
+.env-step .step-info .sub{font-size:13px;color:#636e72;font-weight:400;margin-top:2px}
+.env-step .step-status{font-size:13px;font-weight:600}
+
+/* ===== LEVEL INTRO ===== */
+.level-intro{text-align:center;padding:32px 0;width:100%}
+.level-intro .level-badge{width:80px;height:80px;border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:40px}
+.level-intro .level-badge.s{background:linear-gradient(135deg,#FFF3E0,#FFE0B2)}
+.level-intro .level-badge.m{background:linear-gradient(135deg,#E8F5E9,#C8E6C9)}
+.level-intro .level-badge.f{background:linear-gradient(135deg,#E3F2FD,#BBDEFB)}
+.level-intro .level-badge.k{background:linear-gradient(135deg,#FCE4EC,#F8BBD0)}
+.level-intro h2{font-size:32px;font-weight:800;margin-bottom:4px}
+.level-intro .name-en{font-size:15px;color:#636e72;margin-bottom:16px}
+.kp-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.kp-tags .tag{background:#fde8e8;color:#C0392B;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600}
+.level-desc{font-size:15px;color:#636e72;line-height:1.7;margin-bottom:28px}
+
+/* ===== QUIZ ===== */
+.quiz-progress{width:100%;max-width:720px;margin:0 auto 24px}
+.quiz-progress .bar-bg{height:6px;background:#e8e8e8;border-radius:3px;overflow:hidden}
+.quiz-progress .bar-fill{height:100%;background:linear-gradient(90deg,#E85D5D,#C0392B);border-radius:3px;transition:width 0.5s ease;width:0%}
+.quiz-progress .p-label{display:flex;justify-content:space-between;font-size:13px;color:#b2bec3;margin-top:8px}
+
+.quiz-header{width:100%;max-width:720px;display:flex;justify-content:space-between;align-items:center;margin:0 auto 16px}
+.quiz-header .ql{display:flex;align-items:center;gap:10px}
+.quiz-header .ql .lv-tag{padding:4px 14px;border-radius:14px;font-size:12px;font-weight:700;background:#fde8e8;color:#C0392B}
+.quiz-header .q-count{font-size:14px;color:#636e72}
+.quiz-header .q-timer{font-size:14px;color:#636e72;font-weight:600}
+
+.question-card{background:#fff;border-radius:16px;padding:36px 40px;width:100%;max-width:720px;margin:0 auto;box-shadow:0 2px 24px rgba(0,0,0,0.06)}
+.question-card .q-type{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#E85D5D;margin-bottom:10px}
+.question-card .q-text{font-size:20px;font-weight:600;line-height:1.6;margin-bottom:24px}
+.question-card .q-options{display:flex;flex-direction:column;gap:12px}
+.question-card .q-options .opt{padding:16px 20px;border-radius:12px;border:2px solid #e8e8e8;background:#fff;font-size:16px;font-weight:500;text-align:left;transition:all 0.25s ease}
+.question-card .q-options .opt:hover{border-color:#E85D5D;background:#fde8e8}
+.question-card .q-options .opt.selected{border-color:#E85D5D;background:#fde8e8;font-weight:700}
+.question-card .q-options .opt.correct{border-color:#4CAF50;background:#E8F5E9}
+.question-card .q-options .opt.wrong{border-color:#E85D5D;background:#fde8e8}
+
+.question-card .play-btn{width:100%;padding:18px;border-radius:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 16px rgba(102,126,234,0.3)}
+.question-card .play-btn:hover{transform:translateY(-2px)}
+
+/* ===== FEEDBACK OVERLAY ===== */
+.feedback-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.feedback-overlay .fb-card{background:#fff;border-radius:20px;padding:40px 36px;width:440px;max-width:90vw;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);animation:scaleIn 0.3s ease}
+.feedback-overlay .fb-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:32px}
+.feedback-overlay .fb-icon.ok{background:#E8F5E9;color:#2E7D32}
+.feedback-overlay .fb-icon.no{background:#fde8e8;color:#C0392B}
+.feedback-overlay h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.feedback-overlay .fb-sub{font-size:15px;color:#636e72;margin-bottom:10px}
+.feedback-overlay .fb-detail{font-size:14px;color:#b2bec3;margin-bottom:20px}
+
+/* ===== TRANSITION ===== */
+.tr-card{background:#fff;border-radius:16px;padding:48px 44px;max-width:600px;width:100%;text-align:center;box-shadow:0 2px 24px rgba(0,0,0,0.06)}
+.tr-card .tr-icon{font-size:56px;margin-bottom:12px}
+.tr-card h2{font-size:28px;font-weight:800;margin-bottom:8px}
+.tr-card .tr-sub{font-size:15px;color:#636e72;margin-bottom:16px}
+
+/* ===== REPORT ===== */
+.report-wrap{background:#fff;border-radius:16px;padding:48px 44px;width:100%;max-width:800px;margin:0 auto;box-shadow:0 2px 24px rgba(0,0,0,0.06)}
+.report-wrap .r-header{text-align:center;margin-bottom:28px}
+.report-wrap .r-header h1{font-size:28px;font-weight:800;letter-spacing:-0.3px}
+.report-wrap .r-header .r-date{font-size:13px;color:#b2bec3;margin-top:4px}
+.report-wrap .level-badge-lg{text-align:center;padding:28px;background:#f8f9fa;border-radius:12px;margin-bottom:24px}
+.report-wrap .level-badge-lg .lb-level{font-size:40px;font-weight:800;color:#E85D5D}
+.report-wrap .level-badge-lg .lb-label{font-size:15px;color:#636e72;margin-top:4px}
+.report-wrap .level-badge-lg .lb-desc{font-size:14px;color:#b2bec3;margin-top:8px}
+.report-wrap .chart-wrap{display:flex;justify-content:center;margin:20px 0}
+.report-wrap .score-row{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#f8f9fa;border-radius:10px;margin-bottom:8px;font-size:15px}
+
+/* ===== READING IMAGES ===== */
+.read-img-wrap{text-align:center;margin:12px 0}
+.read-img-wrap img{max-width:100%;max-height:260px;border-radius:10px;border:2px solid #eee;object-fit:contain}
+.read-statement{text-align:center;font-size:18px;font-weight:600;margin:12px 0;color:#2D3436;background:#f8f9fa;padding:12px 20px;border-radius:10px}
+
+/* ===== LOADING SPINNER ===== */
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand"><div class="logo-dot">N</div>网易科创思维馆 <span>· 英语水平智能测评</span></div>
+  <div style="font-size:13px;color:#b2bec3" id="navInfo"></div>
+</nav>
+
+<!-- SCREEN 1: HERO -->
+<div id="screen-hero" class="screen active">
+  <div class="hero">
+    <div class="brand-hero"><div class="dot">N</div> NetEase · 网易科创思维馆</div>
+    <h1>英语水平<br><em>智能测评</em></h1>
+    <p class="subtitle">专为4-8岁儿童设计的自适应英语能力评估系统。<br>Starter到KET四级别智能出题，15分钟生成专业报告</p>
+    <div class="stats">
+      <div class="stat"><strong>4级</strong>能力等级</div>
+      <div class="stat"><strong>15min</strong>测评时长</div>
+      <div class="stat"><strong>3维</strong>听说读</div>
+    </div>
+    <button class="hero-btn" onclick="goScreen('welcome')">开始测评 <i class="fas fa-arrow-right" style="margin-left:8px"></i></button>
+    <div class="trust-badge">网易科创思维馆 · 用AI赋能每个孩子的英语成长</div>
+  </div>
+</div>
+
+<!-- SCREEN 2: WELCOME -->
+<div id="screen-welcome" class="screen">
+  <div class="content-wrap">
+    <div class="section-card">
+      <div class="card-icon"><i class="fas fa-child"></i></div>
+      <div class="section-title">小朋友叫什么名字？</div>
+      <div class="section-sub">请输入姓名开始英语能力测评</div>
+      <div class="field" style="max-width:400px;margin:0 auto">
+        <label>中文名字</label>
+        <input type="text" id="childName" placeholder="请输入孩子的名字" maxlength="20" autocomplete="off" style="font-size:18px;padding:14px 18px">
+      </div>
+      <div class="btn-center">
+        <button class="btn-primary" id="btnWelcome" disabled onclick="goRegister()">开始测评 <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: REGISTRATION -->
+<div id="screen-register" class="screen">
+  <div class="content-wrap">
+    <div id="qrStep" class="qr-area">
+      <div class="section-title">微信扫码注册</div>
+      <div class="section-sub">扫码后自动填写信息，快速开始测评</div>
+      <div class="qr-placeholder"><i class="fab fa-weixin"></i></div>
+      <p>请使用微信扫描二维码</p>
+      <div class="hint">扫码后我们将获取您的公开信息</div>
+      <button class="btn-scanned" onclick="document.getElementById('qrStep').style.display='none';document.getElementById('registerForm').style.display='block'">已扫码，填写信息</button>
+    </div>
+    <div class="section-card" id="registerForm" style="display:none">
+      <div class="card-icon" style="margin-bottom:16px"><i class="fas fa-pen"></i></div>
+      <div class="section-title">填写学生信息</div>
+      <div class="section-sub">完善信息以便生成精准的测评报告</div>
+      <div class="form-grid">
+        <div class="field"><label>中文姓名</label><input type="text" id="regName" placeholder="请输入中文姓名" maxlength="10"></div>
+        <div class="field"><label>英文名字 <span style="font-size:12px;color:#b2bec3;font-weight:400">(可选)</span></label><input type="text" id="regEnName" placeholder="e.g. Leo" maxlength="20"></div>
+        <div class="field"><label>年龄</label><select id="regAge"><option value="">请选择年龄</option><option value="4">4岁</option><option value="5">5岁</option><option value="6">6岁</option><option value="7">7岁</option><option value="8">8岁</option></select></div>
+        <div class="field"><label>学习英语时间</label><select id="regDuration"><option value="">请选择</option><option value="0-3">0-3个月</option><option value="3-6">3-6个月</option><option value="6-12">6-12个月</option><option value="12+">1年以上</option></select></div>
+        <div class="field"><label>当前水平</label><select id="regLevel"><option value="">请选择</option><option value="0">零基础</option><option value="words">认识一些单词</option><option value="sentences">能说简单句子</option><option value="conversation">能简单对话</option></select></div>
+        <div class="field"><label>家长手机号</label><input type="tel" id="regPhone" placeholder="请输入家长手机号" maxlength="11"></div>
+      </div>
+      <p id="regError" style="color:#E85D5D;font-size:13px;display:none;margin-bottom:8px;text-align:center"></p>
+      <div class="btn-center">
+        <button class="btn-primary" onclick="submitRegistration()">提交信息 <i class="fas fa-check"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 4: ENV CHECK -->
+<div id="screen-env" class="screen">
+  <div class="content-wrap">
+    <div class="section-card">
+      <div class="card-icon"><i class="fas fa-microphone-alt"></i></div>
+      <div class="section-title">环境检测</div>
+      <div class="section-sub">请确保在安静的环境中完成以下检测</div>
+      <div class="env-steps" id="envSteps"></div>
+      <div class="btn-center">
+        <button class="btn-primary" id="btnEnvStart" onclick="startEnvCheck()">开始检测 <i class="fas fa-play"></i></button>
+        <button class="btn-primary" id="btnEnvNext" onclick="goLevelIntro()">跳过检测，直接开始 <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 5: LEVEL INTRO -->
+<div id="screen-level" class="screen">
+  <div class="content-wrap">
+    <div class="level-intro">
+      <div class="level-badge s" id="lvBadge">⭐</div>
+      <h2 id="lvName">Starter 级别</h2>
+      <div class="name-en" id="lvNameEn">Pre-A1 · 入门级</div>
+      <div class="kp-tags" id="lvKps"></div>
+      <div class="level-desc" id="lvDesc">我们将从最基础的英语知识开始！</div>
+      <div class="btn-center"><button class="btn-primary" onclick="startQuiz()">准备好了，开始答题！ <i class="fas fa-arrow-right"></i></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 6: QUIZ -->
+<div id="screen-quiz" class="screen">
+  <div class="content-wrap">
+    <div class="quiz-progress">
+      <div class="bar-bg"><div class="bar-fill" id="qBarFill"></div></div>
+      <div class="p-label"><span id="qLevelLabel">Starter</span><span id="qCounter">第 1 题 / 共 20 题</span></div>
+    </div>
+    <div class="quiz-header">
+      <div class="ql"><span class="lv-tag" id="qLevelTag">S</span><span class="q-count" id="qSkillLabel">听力</span></div>
+      <span class="q-timer" id="qTimer">⏱ 15:00</span>
+    </div>
+    <div class="question-card fade-in" id="questionCard">
+      <div class="q-text" id="qText">题目加载中...</div>
+      <div class="q-options" id="qOptions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEEDBACK -->
+<div id="feedbackOverlay" class="feedback-overlay hidden">
+  <div class="fb-card">
+    <div class="fb-icon ok" id="fbIcon">✅</div>
+    <h3 id="fbTitle">回答正确！</h3>
+    <div class="fb-sub" id="fbSub">太棒了！</div>
+    <div class="fb-detail" id="fbDetail"></div>
+    <button class="btn-primary" id="btnFbNext" onclick="nextQuestion()">下一题</button>
+  </div>
+</div>
+
+<!-- TRANSITION -->
+<div id="screen-transition" class="screen">
+  <div class="content-wrap">
+    <div class="tr-card">
+      <div class="tr-icon" id="trIcon">🎉</div>
+      <h2 id="trTitle">太棒了！</h2>
+      <div class="tr-sub" id="trSub">准备挑战更高难度！</div>
+      <div class="tr-score" id="trScore" style="font-size:15px;background:#f8f9fa;padding:12px;border-radius:10px;margin-bottom:16px"></div>
+      <div class="btn-center"><button class="btn-primary" onclick="continueQuiz()">继续下一级 <i class="fas fa-arrow-right"></i></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLETION -->
+<div id="screen-complete" class="screen">
+  <div class="content-wrap">
+    <div class="tr-card">
+      <div class="tr-icon">🎊</div>
+      <h2>测评完成！</h2>
+      <div class="tr-sub" id="compSub">正在生成英语能力报告...</div>
+      <div style="margin-top:24px;width:48px;height:48px;border:4px solid #fde8e8;border-top-color:#E85D5D;border-radius:50%;animation:spin 0.8s infinite linear;margin-left:auto;margin-right:auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="screen-report" class="screen">
+  <div class="content-wrap">
+    <div class="report-wrap">
+      <div class="r-header">
+        <h1 id="reportName">小朋友的测评报告</h1>
+        <div class="r-date" id="reportDate">2026年7月</div>
+      </div>
+      <div class="level-badge-lg">
+        <div class="lb-level" id="reportLevel">Starter</div>
+        <div class="lb-label" id="reportCefr">Pre-A1 · 入门级</div>
+        <div class="lb-desc" id="reportDesc">孩子在这个级别表现良好，可以挑战更高级别内容</div>
+      </div>
+      <div class="chart-wrap"><canvas id="radarChart" width="300" height="300"></canvas></div>
+      <div id="scoreRows" style="margin-top:16px"></div>
+      <div style="margin-top:20px">
+        <div style="font-size:17px;font-weight:700;margin-bottom:12px">级别详细评估</div>
+        <div id="levelResults"></div>
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-size:17px;font-weight:700;margin-bottom:12px">推荐课程</div>
+        <div id="courseRecs"></div>
+      </div>
+      <div class="btn-center">
+        <button class="btn-secondary" onclick="goScreen('hero')" style="margin-top:20px"><i class="fas fa-redo" style="margin-right:8px"></i> 重新测评</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const state = {
+  currentLevel:0,currentSkill:'listening',questionIndex:0,questionsAnswered:0,
+  correctCount:0,wrongCount:0,levelCorrect:0,sessionQuestions:[],answers:[],
+  timer:null,timerSeconds:0,childInfo:{},isComplete:false
+};
+const LEVELS=[
+  {id:'Starter',name:'Starter',cefr:'Pre-A1',label:'入门级',emoji:'⭐'},
+  {id:'Mover',name:'Mover',cefr:'A1',label:'初级',emoji:'🚀'},
+  {id:'Flyer',name:'Flyer',cefr:'A2',label:'中级',emoji:'🦋'},
+  {id:'KET',name:'KET',cefr:'B1',label:'中高级',emoji:'🏆'}
+];
+const SKILLS=['listening','reading','speaking'];
+const AD=999,MAX=30;
+
+const POOL={
+  0:{
+    listening:[
+      {_id:"PU0_R001",q:"Who is she?",type:"choice",knowledge:"Family members",options:["Daddy", "Mummy", "Brother", "Sister"],answer:"B",image:"PU0/img/1.png",audio:"PU0/audio/1.mp3"},
+      {_id:"PU0_R003",q:"How many dogs are there?",type:"choice",knowledge:"Numbers 1-5",options:["One", "Two", "Three", "Four"],answer:"C",image:"PU0/img/3.png",audio:"PU0/audio/3.mp3"},
+      {_id:"PU0_R005",q:"What is it?",type:"choice",knowledge:"School objects & actions",options:["Ruler", "Pen", "Book", "Rubber"],answer:"D",image:"PU0/img/5.png",audio:"PU0/audio/5.mp3"},
+      {_id:"PU0_R007",q:"What should you do?",type:"choice",knowledge:"Classroom instructions",options:["Close your book.", "Open your book.", "Put down your book.", "Pick up your book."],answer:"B",image:"PU0/img/7.png",audio:"PU0/audio/7.mp3"},
+      {_id:"PU0_R009",q:"What fruit does the girl like?",type:"choice",knowledge:"Food preferences",options:["Banana", "Orange", "Apple", "Pear"],answer:"C",image:"PU0/img/9.png",audio:"PU0/audio/9.mp3"},
+      {_id:"PU0_R012",q:"Which one is the table?",type:"choice",knowledge:"Household objects",options:["Table", "Door", "Window", "Chair"],answer:"A",image:"PU0/img/12.png",audio:"PU0/audio/12.mp3"},
+      {_id:"PU0_R018",q:"Is the cat on the table?",type:"choice",knowledge:"Household objects & Positions",options:["Tick (✓)", "Cross (✗)", "-", "-"],answer:"B",image:"PU0/img/18.png",audio:"PU0/audio/18.mp3"},
+      {_id:"PU0_R014",q:"How many fingers are there?",type:"choice",knowledge:"Body parts & Numbers",options:["Five", "Six", "Ten", "Two"],answer:"A",image:"PU0/img/14.png",audio:"PU0/audio/14.mp3"},
+      {_id:"PU0_R020",q:"How many toes do you have?",type:"choice",knowledge:"Body parts & Numbers",options:["Six", "Eight", "Ten", "Twelve"],answer:"C",image:"PU0/img/20.png",audio:"PU0/audio/20.mp3"},
+      {_id:"PU0_R016",q:"Which toy is it?",type:"choice",knowledge:"Toys",options:["Train", "Boat", "Teddy bear", "Doll"],answer:"D",image:"PU0/img/16.png",audio:"PU0/audio/16.mp3"},
+      {_id:"PU0_R022",q:"What can the girl do?",type:"choice",knowledge:"Action verbs (piano)",options:["Play football", "Play the piano", "Fly a plane", "Catch a ball"],answer:"B",image:"PU0/img/22.png",audio:"PU0/audio/22.mp3"},
+      {_id:"PU0_R025",q:"How many children are dancing?",type:"choice",knowledge:"Present continuous & Numbers",options:["Two", "Three", "Four", "Five"],answer:"B",image:"PU0/img/25.png",audio:"PU0/audio/25.mp3"},
+      {_id:"PU0_R027",q:"What doesn't the boy want?",type:"choice",knowledge:"Clothes (socks)",options:["Jeans", "Shoes", "Socks", "Bag"],answer:"C",image:"PU0/img/27.png",audio:"PU0/audio/27.mp3"}
+    ],
+    reading:[
+      {_id:"PU0_R002",q:"How many people are in the family?",type:"choice",knowledge:"Numbers 1-5",options:["Two", "Three", "Four", "Five"],answer:"C",image:"PU0/img/2.png"},
+      {_id:"PU0_R004",q:"What is this?",type:"choice",knowledge:"School objects",options:["Book", "Pencil", "Eraser", "School bag"],answer:"B",image:"PU0/img/4.png"},
+      {_id:"PU0_R006",q:"How many school bags are there?",type:"choice",knowledge:"Numbers 1-5",options:["Three", "Four", "Five", "Six"],answer:"C",image:"PU0/img/6.png"},
+      {_id:"PU0_R008",q:"What food is this?",type:"choice",knowledge:"Food items",options:["Apple", "Banana", "Cake", "Milk"],answer:"C",image:"PU0/img/8.png"},
+      {_id:"PU0_R010",q:"How many bananas are there?",type:"choice",knowledge:"Numbers 1-5",options:["One", "Two", "Three", "Four"],answer:"B",image:"PU0/img/10.png"},
+      {_id:"PU0_R011",q:"How many chairs are there?",type:"choice",knowledge:"Household objects & Numbers",options:["One", "Two", "Three", "Four"],answer:"C",image:"PU0/img/11.png"},
+      {_id:"PU0_R013",q:"What is this part of the body?",type:"choice",knowledge:"Body parts",options:["Head", "Hand", "Foot", "Arm"],answer:"A",image:"PU0/img/13.png"},
+      {_id:"PU0_R015",q:"What colour is the hair?",type:"choice",knowledge:"Body parts & Colours",options:["Red", "Black", "Yellow", "Green"],answer:"B",image:"PU0/img/15.png"},
+      {_id:"PU0_R017",q:"What is this toy?",type:"choice",knowledge:"Toys",options:["Train", "Camera", "Ball", "Board game"],answer:"A",image:"PU0/img/17.png"},
+      {_id:"PU0_R019",q:"How many teddy bears are on the bed?",type:"choice",knowledge:"Toys & Numbers",options:["Two", "Three", "Four", "Five"],answer:"B",image:"PU0/img/19.png"},
+      {_id:"PU0_R021",q:"What can the boy do?",type:"choice",knowledge:"Action verbs (swim)",options:["Sing", "Run", "Swim", "Jump"],answer:"C",image:"PU0/img/21.png"},
+      {_id:"PU0_R023",q:"Can the boy run?",type:"choice",knowledge:"Action verbs & can/cant",options:["Yes, he can.", "No, he can't.", "-", "-"],answer:"A",image:"PU0/img/23.png"},
+      {_id:"PU0_R024",q:"What are the children doing?",type:"choice",knowledge:"Present continuous (playing)",options:["Sleeping", "Eating", "Playing", "Reading"],answer:"C",image:"PU0/img/24.png"},
+      {_id:"PU0_R029",q:"Are they playing football?",type:"choice",knowledge:"Present continuous & Actions",options:["Yes, they are.", "No, they aren't.", "-", "-"],answer:"A",image:"PU0/img/29.png"},
+      {_id:"PU0_R026",q:"What is this?",type:"choice",knowledge:"Clothes (jacket)",options:["Jeans", "Bag", "Jacket", "T-shirt"],answer:"C",image:"PU0/img/26.png"},
+      {_id:"PU0_R028",q:"What do you wear on your body?",type:"choice",knowledge:"Clothes & Body (T-shirt)",options:["Jeans", "Hat", "T-shirt", "Shoes"],answer:"C",image:"PU0/img/28.png"},
+      {_id:"PU0_R030",q:"How many shoes are there?",type:"choice",knowledge:"Clothes & Numbers",options:["Two", "Three", "Four", "Five"],answer:"C",image:"PU0/img/30.png"}
+    ],
+    speaking:[]
+  },
+  1:{listening:[],reading:[],speaking:[]},
+  2:{listening:[],reading:[],speaking:[]},
+  3:{listening:[],reading:[],speaking:[]}
+};
+
+
+
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+function goScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){if(s)s.classList.remove('active')});
+  var el=document.getElementById('screen-'+id);
+  if(el)el.classList.add('active');
+
+}document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('childName').addEventListener('input',function(){
+    document.getElementById('btnWelcome').disabled=this.value.trim()==='';
+  });
+});
+function goRegister(){
+  state.childInfo.name=document.getElementById('childName').value.trim();
+  goScreen('register');
+  var regNameEl=document.getElementById('regName');
+  if(regNameEl&&!regNameEl.value) regNameEl.value=state.childInfo.name;
+}
+function submitRegistration(){
+  const n=document.getElementById('regName').value.trim(),a=document.getElementById('regAge').value,
+    d=document.getElementById('regDuration').value,l=document.getElementById('regLevel').value,
+    p=document.getElementById('regPhone').value.trim();
+  if(!n||!a||!d||!l||!p){document.getElementById('regError').textContent='请填写所有必填信息';document.getElementById('regError').style.display='block';return}
+  if(!/^1\d{10}$/.test(p)){document.getElementById('regError').textContent='请输入正确的手机号';document.getElementById('regError').style.display='block';return}
+  document.getElementById('regError').style.display='none';
+  state.childInfo={...state.childInfo,name:n,enName:document.getElementById('regEnName').value.trim(),age:a,duration:d,level:l,phone:p};
+  if(l==='0')state.currentLevel=0;else if(l==='words')state.currentLevel=0;else if(l==='sentences')state.currentLevel=1;else state.currentLevel=2;
+  state.timerSeconds=parseInt(a)<=5?600:900;
+  goScreen('env');setupEnvCheck();
+}
+const envSteps=[{id:'browser',label:'浏览器检测',sub:'检测浏览器语音支持'},{id:'mic',label:'麦克风权限',sub:'授权使用麦克风'},{id:'noise',label:'环境检测',sub:'确保测评环境安静'}];
+function setupEnvCheck(){
+  const c=document.getElementById('envSteps');
+  c.innerHTML=envSteps.map((s,i)=>'<div class="env-step" id="env-'+s.id+'"><div class="step-num pending">'+(i+1)+'</div><div class="step-info">'+s.label+'<div class="sub">'+s.sub+'</div></div><div class="step-status" id="envst-'+s.id+'">等待检测</div></div>').join('');
+}
+async function startEnvCheck(){
+  document.getElementById('btnEnvStart').classList.add('hidden');
+  var allOk=true;
+  const steps=[{id:'browser',s:async()=>{await sleep(600);return typeof Audio!=='undefined'}},
+    {id:'mic',s:async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());return true}catch(e){return false}}},
+    {id:'noise',s:async()=>{await sleep(800);return true}}];
+  for(const st of steps){
+    try{
+      var el=document.getElementById('env-'+st.id),stEl=document.getElementById('envst-'+st.id);
+      if(!el||!stEl) continue;
+      el.querySelector('.step-num').className='step-num doing';
+      el.classList.add('active');
+      stEl.textContent='检测中...';
+      var ok=await st.s();
+      if(!ok) allOk=false;
+      el.querySelector('.step-num').className='step-num '+(ok?'done':'fail');
+      el.classList.remove('active');
+      el.classList.add(ok?'done':'fail');
+      stEl.textContent=ok?'✅ 通过':'❌ 需要修复';
+    }catch(e){}
+  }
+  var envBtn=document.getElementById('btnEnvNext');
+  if(envBtn){
+    envBtn.innerHTML=allOk?'检测通过，继续测评 <i class="fas fa-arrow-right"></i>':'跳过检测，直接开始 <i class="fas fa-arrow-right"></i>';
+  }
+}
+function goLevelIntro(){
+  goScreen('level');
+  const lv=LEVELS[state.currentLevel],ld=POOL[state.currentLevel];
+  document.getElementById('lvBadge').textContent=lv.emoji;
+  document.getElementById('lvName').textContent=lv.name+' 级别';
+  document.getElementById('lvNameEn').textContent=lv.cefr+' · '+lv.label;
+  const kps=new Set();Object.values(ld).forEach(qs=>qs.forEach(q=>{if(q.knowledge)kps.add(q.knowledge)}));
+  document.getElementById('lvKps').innerHTML=kps.size>0?Array.from(kps).slice(0,5).map(k=>'<span class="tag">'+k+'</span>').join(''):'<span class="tag">词汇</span><span class="tag">听力</span><span class="tag">阅读</span>';
+  document.getElementById('lvDesc').textContent=state.currentLevel===0?'我们将从最基础的英语知识开始！包含常见名词、颜色、数字等。':state.currentLevel===1?'你已经有一定基础了！继续学习日常表达和基础句型。':state.currentLevel===2?'挑战更复杂的句子和段落理解！':'高级别挑战！你需要理解较长文章和复杂对话。';
+}
+function startQuiz(){
+  try{
+  goScreen('quiz');state.questionIndex=0;state.questionsAnswered=0;state.correctCount=0;state.wrongCount=0;state.levelCorrect=0;state.sessionQuestions=[];state.answers=[];state.isComplete=false;
+  generateSession();
+  if(state.sessionQuestions.length===0){
+    alert('当前级别暂无可用题目，即将返回首页');
+    goScreen('hero');
+    return;
+  }
+  showQuestion();
+  if(state.timer)clearInterval(state.timer);
+  state.timer=setInterval(()=>{state.timerSeconds--;
+    const m=Math.floor(state.timerSeconds/60),s=state.timerSeconds%60;
+    document.getElementById('qTimer').textContent='⏱ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    if(state.timerSeconds<=0){clearInterval(state.timer);finishQuiz();}},1000);
+  }catch(e){console.error('startQuiz error:',e.message);goScreen('hero');}
+}
+function generateSession(){
+  const pool=POOL[state.currentLevel],qs=[];
+  SKILLS.forEach(s=>{(pool[s]||[]).forEach(q=>qs.push({...q,skill:s}))});
+  for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]]}
+  state.sessionQuestions=qs.slice(0,MAX);
+}
+function showQuestion(){
+  try{
+    if(!state.sessionQuestions||state.sessionQuestions.length===0||state.questionIndex>=state.sessionQuestions.length||state.questionsAnswered>=MAX){
+      finishQuiz();return;
+    }
+    var q=state.sessionQuestions[state.questionIndex];
+    var total=Math.min(state.sessionQuestions.length,MAX);
+    if(!q){finishQuiz();return}
+    if(!q.skill) q.skill='listening';
+    
+    document.getElementById('qBarFill').style.width=(state.questionsAnswered/total*100)+'%';
+    document.getElementById('qLevelLabel').textContent=LEVELS[state.currentLevel].id+' · '+(state.questionsAnswered+1)+'/'+total;
+    document.getElementById('qCounter').textContent='\u7b2c '+(state.questionsAnswered+1)+' \u9898 / \u5171 '+total+' \u9898';
+    document.getElementById('qLevelTag').textContent=LEVELS[state.currentLevel].id[0];
+    var sm={listening:'🎧 \u542c\u529b',reading:'📖 \u9605\u8bfb',speaking:'🎤 \u53e3\u8bed'};
+    document.getElementById('qSkillLabel').textContent=sm[q.skill]||'\u542c\u529b';
+
+    var card=document.getElementById('questionCard');
+    if(!card)return;
+    var html='<div class="q-type">'+((q.skill||'listening').toUpperCase())+'</div>';
+    html+='<div class="q-text">'+q.q+'</div>';
+    if(q.image){
+      html+='<div class="read-img-wrap"><img src="'+q.image+'" alt="题目图片" onerror="this.style.display=\'none\'"></div>';
+    }
+    if(q.audio){
+      html+='<div style="text-align:center;margin:12px 0"><button class="play-btn" data-audio="'+q.audio+'" onclick="playAudio(this)"><i class="fas fa-volume-up"></i> 播放音频</button></div>';
+    }
+    html+='<div class="q-options"></div>';
+    card.innerHTML=html;
+    
+    var opts=card.querySelector('.q-options');
+    if(q.type==='speaking'){
+      opts.innerHTML='<div style="border:2px dashed #d0d0d0;border-radius:12px;padding:24px;text-align:center;background:#f8f9fa"><div style="font-size:15px;color:#636e72;margin-bottom:16px">🎤 \u8bf7\u7528\u82f1\u8bed\u56de\u7b54\u8fd9\u4e2a\u95ee\u9898</div><input type="text" id="speakingFallback" placeholder="\u5728\u6b64\u8f93\u5165\u4f60\u7684\u56de\u7b54..." style="max-width:400px;margin:0 auto"><div class="btn-center" style="margin-top:12px"><button class="btn-primary" onclick="submitSpeakAnswer()" style="font-size:14px;padding:12px 28px">\u786e\u8ba4\u56de\u7b54</button></div></div>';
+      return;
+    }
+    if(q.options){
+      for(var i=0;i<q.options.length;i++){
+        var opt=q.options[i];
+        if(opt==='-'||opt===''||opt===null) continue;
+        var b=document.createElement('button');
+        b.className='opt';
+        b.textContent=opt;
+        b.setAttribute('data-opt-index',i);
+        b.onclick=(function(i){return function(){selectAnswer(i,q)}})(i);
+        opts.appendChild(b);
+      }
+    }
+  }catch(e){
+    console.error('showQuestion error:',e.message);finishQuiz();
+  }
+}function playAudio(btn){
+  var src=btn.getAttribute('data-audio');
+  var audio=new Audio(src);
+  audio.play().catch(function(e){alert('\u65e0\u6cd5\u64ad\u653e: '+src);});
+  audio.onended=function(){btn.innerHTML='<i class="fas fa-volume-up"></i> \u91cd\u65b0\u64ad\u653e';};
+  btn.innerHTML='<i class="fas fa-volume-up"></i> \u64ad\u653e\u4e2d...';
+}
+function selectAnswer(optIndex,q){
+  var answerIndex=q.answer.charCodeAt(0)-65;
+  var correct=optIndex===answerIndex;
+  var answerText=q.options[answerIndex];
+  document.querySelectorAll('.opt').forEach(function(b){b.onclick=null;var idx=parseInt(b.getAttribute('data-opt-index'));if(idx===answerIndex)b.classList.add('correct');else if(idx===optIndex&&!correct)b.classList.add('wrong')});
+  state.questionsAnswered++;if(correct){state.correctCount++;state.levelCorrect++}else state.wrongCount++;
+  state.answers.push({question:q.q,selected:q.options[optIndex],correct:correct,answer:answerText,skill:q.skill,level:LEVELS[state.currentLevel].id});
+  var ov=document.getElementById('feedbackOverlay');
+  document.getElementById('fbIcon').className='fb-icon '+(correct?'ok':'no');
+  document.getElementById('fbIcon').textContent=correct?'✅':'🤔';
+  document.getElementById('fbTitle').textContent=correct?'回答正确！':'继续加油！';
+  document.getElementById('fbSub').textContent=correct?'太棒了！':'正确答案是：'+answerText;
+  document.getElementById('fbDetail').textContent='';
+  ov.classList.remove('hidden');
+  document.getElementById('btnFbNext').textContent=state.questionsAnswered>=Math.min(state.sessionQuestions.length,MAX)?'查看报告':'下一题';
+}
+function submitSpeakAnswer(){
+  const text=document.getElementById('speakingFallback').value.trim();
+  if(!text){alert('请输入回答');return}
+  const q=state.sessionQuestions[state.questionIndex];
+  showFeedback((q.keywords||[]).some(k=>text.toLowerCase().includes(k.toLowerCase())),q,text);
+}
+function showFeedback(correct,q,selected){
+  state.questionsAnswered++;if(correct){state.correctCount++;state.levelCorrect++}else state.wrongCount++;
+  state.answers.push({question:q.q,selected,correct,answer:q.answer,skill:q.skill,level:LEVELS[state.currentLevel].id});
+  const ov=document.getElementById('feedbackOverlay');
+  document.getElementById('fbIcon').className='fb-icon '+(correct?'ok':'no');
+  document.getElementById('fbIcon').textContent=correct?'✅':'🤔';
+  document.getElementById('fbTitle').textContent=correct?'回答正确！':'继续加油！';
+  document.getElementById('fbSub').textContent=correct?'太棒了！':'努力尝试！';
+  document.getElementById('fbDetail').textContent='';
+  ov.classList.remove('hidden');
+  document.getElementById('btnFbNext').textContent=state.questionsAnswered>=Math.min(state.sessionQuestions.length,MAX)?'查看报告':'下一题';
+}
+function nextQuestion(){
+  document.getElementById('feedbackOverlay').classList.add('hidden');
+  state.questionIndex++;
+  if(state.questionIndex>=state.sessionQuestions.length||state.questionsAnswered>=MAX){finishQuiz();return}
+  showQuestion();
+}
+function continueQuiz(){
+  clearInterval(state.timer);
+  if(state.timerSeconds<120) state.timerSeconds=300;
+  goScreen('quiz');generateSession();showQuestion();
+  state.timer=setInterval(()=>{state.timerSeconds--;
+    const m=Math.floor(state.timerSeconds/60),s=state.timerSeconds%60;
+    document.getElementById('qTimer').textContent='⏱ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    if(state.timerSeconds<=0){clearInterval(state.timer);finishQuiz();}},1000);
+}
+function finishQuiz(){
+  clearInterval(state.timer);state.isComplete=true;goScreen('complete');
+  setTimeout(()=>generateReport(),1500);
+}
+function generateReport(){
+  const ss={};SKILLS.forEach(s=>ss[s]={correct:0,total:0});
+  state.answers.forEach(a=>{const sk=a.skill;if(ss[sk]){ss[sk].total++;if(a.correct)ss[sk].correct++}});
+  const pct=state.questionsAnswered>0?Math.round(state.correctCount/state.questionsAnswered*100):0;
+  let fl=0;if(pct>=80)fl=Math.min(state.currentLevel,3);else if(pct>=60)fl=Math.max(0,state.currentLevel-1);else fl=0;
+  const lv=LEVELS[fl];
+  document.getElementById('reportName').textContent=state.childInfo.name+' 的测评报告';
+  document.getElementById('reportDate').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('reportLevel').textContent=lv.name;
+  document.getElementById('reportCefr').textContent=lv.cefr+' · '+lv.label;
+  document.getElementById('reportDesc').textContent=pct>=80?'表现优秀！建议挑战更高级别内容。':pct>=60?'基础扎实，继续练习可以进一步提升。':'刚刚起步，建议从基础内容开始巩固。';
+  const sn={'listening':'🎧 听力','reading':'📖 阅读','speaking':'🎤 口语'};
+  document.getElementById('scoreRows').innerHTML='<div class="score-row"><span class="sr-label" style="font-weight:700">综合得分</span><span class="sr-score" style="font-weight:700;color:#E85D5D">'+pct+'% ('+state.correctCount+'/'+state.questionsAnswered+')</span></div>'+
+    SKILLS.filter(s=>ss[s].total>0).map(s=>{const sc=ss[s];return '<div class="score-row"><span class="sr-label">'+sn[s]+'</span><span class="sr-score">'+(sc.total>0?Math.round(sc.correct/sc.total*100):0)+'% ('+sc.correct+'/'+sc.total+')</span></div>'}).join('');
+  document.getElementById('levelResults').innerHTML=LEVELS.map((l,i)=>{const la=state.answers.filter(a=>a.level===l.id),lc=la.filter(a=>a.correct).length,lt=la.length;return'<div class="score-row"><span class="sr-label">'+l.emoji+' '+l.name+'</span><span class="sr-score" style="color:'+(i<=fl?'#4CAF50':'#b2bec3')+'">'+(lt>0?Math.round(lc/lt*100)+'% ('+lc+'/'+lt+')':'未测试')+'</span></div>'}).join('');
+  const courses=[{title:'Starter 基础班',desc:'适合零基础或Starter水平，掌握常见词汇和简单句型',level:0},{title:'Mover 进阶班',desc:'适合Mover水平，提升日常对话和基础阅读能力',level:1},{title:'Flyer 提高班',desc:'适合Flyer水平，强化听说读写综合能力',level:2},{title:'KET 备考班',desc:'适合KET水平，系统备考剑桥KET考试',level:3}];
+  const rec=courses.filter(c=>c.level<=fl).slice(0,2);if(rec.length===0)rec.push(courses[0]);
+  document.getElementById('courseRecs').innerHTML=rec.map(c=>'<div style="padding:16px 20px;background:linear-gradient(135deg,#fde8e8,#fff);border-radius:10px;margin-bottom:10px;border-left:4px solid #E85D5D"><div style="font-size:16px;font-weight:700">'+c.title+'</div><div style="font-size:14px;color:#636e72;margin-top:4px">'+c.desc+'</div></div>').join('');
+  goScreen('report');drawRadar(ss);
+}
+function drawRadar(ss){
+  const c=document.getElementById('radarChart'),ctx=c.getContext('2d'),cx=150,cy=150,r=110;
+  const skills=SKILLS.filter(s=>ss[s].total>0);if(!skills.length)return;
+  const n=skills.length,step=2*Math.PI/n;
+  for(let ring=1;ring<=4;ring++){const rad=r*ring/4;ctx.beginPath();for(let i=0;i<=n;i++){const a=-Math.PI/2+i*step,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.closePath();ctx.strokeStyle='#e8e8e8';ctx.lineWidth=1;ctx.stroke()}
+  ctx.font='13px -apple-system,"PingFang SC",sans-serif';ctx.textAlign='center';ctx.fillStyle='#636e72';
+  const ln={'listening':'听力','reading':'阅读','speaking':'口语'};
+  skills.forEach((s,i)=>{const a=-Math.PI/2+i*step;ctx.fillText(ln[s]||s,cx+(r+22)*Math.cos(a),cy+(r+22)*Math.sin(a)+4)});
+  ctx.beginPath();skills.forEach((s,i)=>{const v=Math.max(0.08,ss[s].total>0?ss[s].correct/ss[s].total:0),rad=r*v,a=-Math.PI/2+i*step,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});
+  ctx.closePath();ctx.fillStyle='rgba(232,93,93,0.12)';ctx.fill();ctx.strokeStyle='#E85D5D';ctx.lineWidth=2.5;ctx.stroke();
+  skills.forEach((s,i)=>{const v=Math.max(0.08,ss[s].total>0?ss[s].correct/ss[s].total:0),rad=r*v,a=-Math.PI/2+i*step,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fillStyle='#E85D5D';ctx.fill()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+[
+  {
+    "_id": "PU0_R001",
+    "q": "Who is she?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Family members",
+    "instruction": "Listen to the audio and choose the correct picture.",
+    "objective": "Identifies family member 'mummy' from audio",
+    "options": [
+      "Daddy",
+      "Mummy",
+      "Brother",
+      "Sister"
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The audio says: \"She is my mummy.\"",
+      "zh": "音频中说：“她是我的妈妈。”"
+    },
+    "time_limit": "20s",
+    "image": "img/1.png",
+    "audio": "audio/1.mp3"
+  },
+  {
+    "_id": "PU0_R002",
+    "q": "How many people are in the family?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Numbers 1-5",
+    "instruction": "Look at the picture and count.",
+    "objective": "Counts people in a family picture",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "I can see Daddy, Mummy, brother and sister. That's four people.",
+      "zh": "我看到爸爸、妈妈、兄弟和姐妹，一共四个人。"
+    },
+    "time_limit": "20s",
+    "image": "img/2.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R003",
+    "q": "How many dogs are there?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Numbers 1-5",
+    "instruction": "Listen to the audio and choose the correct number.",
+    "objective": "Understands and counts objects from audio",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The audio counts: \"One, two, three. Three dogs.\"",
+      "zh": "音频中数到：“一、二、三。三只狗。”"
+    },
+    "time_limit": "20s",
+    "image": "img/3.png",
+    "audio": "audio/3.mp3"
+  },
+  {
+    "_id": "PU0_R004",
+    "q": "What is this?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "School objects",
+    "instruction": "Look at the picture and choose the correct word.",
+    "objective": "Identifies a 'pencil' from a picture",
+    "options": [
+      "Book",
+      "Pencil",
+      "Eraser",
+      "School bag"
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "This is a pencil. We write with it.",
+      "zh": "这是一支铅笔，我们用他写字。"
+    },
+    "time_limit": "20s",
+    "image": "img/4.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R005",
+    "q": "What is it?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "School objects & actions",
+    "instruction": "Listen to the audio and tick (✓) the correct object.",
+    "objective": "Follows instruction to find 'rubber'",
+    "options": [
+      "Ruler",
+      "Pen",
+      "Book",
+      "Rubber"
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The audio says: \"Show me your rubber, please.\"",
+      "zh": "音频中说：“请给我看看你的橡皮。”"
+    },
+    "time_limit": "20s",
+    "image": "img/5.png",
+    "audio": "audio/5.mp3"
+  },
+  {
+    "_id": "PU0_R006",
+    "q": "How many school bags are there?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Numbers 1-5",
+    "instruction": "Look at the picture and count the school bags.",
+    "objective": "Counts school bags in a picture",
+    "options": [
+      "Three",
+      "Four",
+      "Five",
+      "Six"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "Let's count: one, two, three, four, five. Five bags.",
+      "zh": "我们来数：一、二、三、四、五。五个书包。"
+    },
+    "time_limit": "20s",
+    "image": "img/6.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R007",
+    "q": "What should you do?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Classroom instructions",
+    "instruction": "Listen to the audio and choose the correct action.",
+    "objective": "Understands the instruction 'Open your book'",
+    "options": [
+      "Close your book.",
+      "Open your book.",
+      "Put down your book.",
+      "Pick up your book."
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The audio says: \"Open your book, please.\"",
+      "zh": "音频中说：“请打开你的书。”"
+    },
+    "time_limit": "20s",
+    "image": "img/7.png",
+    "audio": "audio/7.mp3"
+  },
+  {
+    "_id": "PU0_R008",
+    "q": "What food is this?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Food items",
+    "instruction": "Look at the picture and choose the correct word.",
+    "objective": "Identifies a 'cake' from a picture",
+    "options": [
+      "Apple",
+      "Banana",
+      "Cake",
+      "Milk"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "This is a cake. It is sweet and yummy.",
+      "zh": "这是一个蛋糕，它又甜又好吃。"
+    },
+    "time_limit": "20s",
+    "image": "img/8.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R009",
+    "q": "What fruit does the girl like?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Food preferences",
+    "instruction": "Listen to the audio and tick (✓) the correct fruit.",
+    "objective": "Recognizes the fruit mentioned in audio",
+    "options": [
+      "Banana",
+      "Orange",
+      "Apple",
+      "Pear"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The audio says: \"I like apples. Yummy!\"",
+      "zh": "音频中说：“我喜欢苹果。好吃！”"
+    },
+    "time_limit": "20s",
+    "image": "img/9.png",
+    "audio": "audio/9.mp3"
+  },
+  {
+    "_id": "PU0_R010",
+    "q": "How many bananas are there?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Numbers 1-5",
+    "instruction": "Look at the picture and count the bananas.",
+    "objective": "Counts bananas in a picture",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "I can see two yellow bananas on the table.",
+      "zh": "我看到桌子上有两根黄色的香蕉。"
+    },
+    "time_limit": "20s",
+    "image": "img/10.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R011",
+    "q": "How many chairs are there?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Household objects & Numbers",
+    "instruction": "Look at the picture and count the chairs.",
+    "objective": "Counts chairs in a living room scene",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "I can see one, two, three chairs next to the table.",
+      "zh": "我看到桌子旁边有一、二、三把椅子。"
+    },
+    "time_limit": "20s",
+    "image": "img/11.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R012",
+    "q": "Which one is the table?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Household objects",
+    "instruction": "Listen to the audio and choose the correct picture.",
+    "objective": "Identifies the word 'table' from audio",
+    "options": [
+      "Table",
+      "Door",
+      "Window",
+      "Chair"
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The audio says: \"Point to the table, please.\"",
+      "zh": "音频中说：“请指向桌子。”"
+    },
+    "time_limit": "20s",
+    "image": "img/12.png",
+    "audio": "audio/12.mp3"
+  },
+  {
+    "_id": "PU0_R018",
+    "q": "Is the cat on the table?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Household objects & Positions",
+    "instruction": "Listen to the audio and look at the picture. Tick (✓) or cross (✗).",
+    "objective": "Understands if the statement matches the picture (True/False)",
+    "options": [
+      "Tick (✓)",
+      "Cross (✗)",
+      "-",
+      "-"
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The picture shows the cat under the table, not on it. The audio is wrong.",
+      "zh": "图片显示猫在桌子下面，而不是上面，音频说法是错误的。"
+    },
+    "time_limit": "20s",
+    "image": "img/18.png",
+    "audio": "audio/18.mp3"
+  },
+  {
+    "_id": "PU0_R013",
+    "q": "What is this part of the body?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Body parts",
+    "instruction": "Look at the picture and choose the correct word.",
+    "objective": "Identifies the part of the body 'head'",
+    "options": [
+      "Head",
+      "Hand",
+      "Foot",
+      "Arm"
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "This is the head. It is on top of your body.",
+      "zh": "这是头，它在身体的最上面。"
+    },
+    "time_limit": "20s",
+    "image": "img/13.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R014",
+    "q": "How many fingers are there?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Body parts & Numbers",
+    "instruction": "Listen to the audio and choose the correct number.",
+    "objective": "Counts the number of fingers from audio",
+    "options": [
+      "Five",
+      "Six",
+      "Ten",
+      "Two"
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The audio says: \"Let's count my fingers: one, two, three, four, five.\"",
+      "zh": "音频中说：“我们来数手指：一、二、三、四、五。”"
+    },
+    "time_limit": "20s",
+    "image": "img/14.png",
+    "audio": "audio/14.mp3"
+  },
+  {
+    "_id": "PU0_R015",
+    "q": "What colour is the hair?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Body parts & Colours",
+    "instruction": "Read the instruction and look at the picture.",
+    "objective": "Follows instruction to find the right colour for the hair",
+    "options": [
+      "Red",
+      "Black",
+      "Yellow",
+      "Green"
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The instruction tells us to colour the hair black.",
+      "zh": "题目要求我们把头发涂成黑色。"
+    },
+    "time_limit": "20s",
+    "image": "img/15.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R020",
+    "q": "How many toes do you have?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Body parts & Numbers",
+    "instruction": "Listen to the audio and write the correct number.",
+    "objective": "Writes the number of toes from audio (1-10)",
+    "options": [
+      "Six",
+      "Eight",
+      "Ten",
+      "Twelve"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The audio says: \"Count your toes. You have ten toes.\"",
+      "zh": "音频中说：“数数你的脚趾。你有十个脚趾。”"
+    },
+    "time_limit": "20s",
+    "image": "img/20.png",
+    "audio": "audio/20.mp3"
+  },
+  {
+    "_id": "PU0_R016",
+    "q": "Which toy is it?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Toys",
+    "instruction": "Listen to the audio and tick (✓) the correct toy.",
+    "objective": "Identifies the toy 'doll' from audio",
+    "options": [
+      "Train",
+      "Boat",
+      "Teddy bear",
+      "Doll"
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The audio says: \"I have got a beautiful doll.\"",
+      "zh": "音频中说：“我有一个漂亮的洋娃娃。”"
+    },
+    "time_limit": "20s",
+    "image": "img/16.png",
+    "audio": "audio/16.mp3"
+  },
+  {
+    "_id": "PU0_R017",
+    "q": "What is this toy?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Toys",
+    "instruction": "Look at the picture and choose the correct word.",
+    "objective": "Identifies the toy 'train' from a picture",
+    "options": [
+      "Train",
+      "Camera",
+      "Ball",
+      "Board game"
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "It is a train. It goes \"Choo-choo!\"",
+      "zh": "这是一个火车，它发出“呜呜”的声音。"
+    },
+    "time_limit": "20s",
+    "image": "img/17.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R019",
+    "q": "How many teddy bears are on the bed?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Toys & Numbers",
+    "instruction": "Look at the picture and count the teddy bears.",
+    "objective": "Counts the number of teddy bears on the bed",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "Let's count the teddy bears on the bed: one, two, three.",
+      "zh": "我们来数数床上的泰迪熊：一、二、三。"
+    },
+    "time_limit": "20s",
+    "image": "img/19.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R021",
+    "q": "What can the boy do?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Action verbs (swim)",
+    "instruction": "Look at the picture and choose the correct action.",
+    "objective": "Identifies the action 'swim' from a picture",
+    "options": [
+      "Sing",
+      "Run",
+      "Swim",
+      "Jump"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The boy is in the water. He can swim.",
+      "zh": "男孩在水里，他会游泳。"
+    },
+    "time_limit": "20s",
+    "image": "img/21.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R022",
+    "q": "What can the girl do?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Action verbs (piano)",
+    "instruction": "Listen to the audio and choose the correct picture.",
+    "objective": "Recognizes the action 'play the piano' from audio",
+    "options": [
+      "Play football",
+      "Play the piano",
+      "Fly a plane",
+      "Catch a ball"
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The audio says: \"I can play the piano very well.\"",
+      "zh": "音频中说：“我钢琴弹得很好。”"
+    },
+    "time_limit": "20s",
+    "image": "img/22.png",
+    "audio": "audio/22.mp3"
+  },
+  {
+    "_id": "PU0_R023",
+    "q": "Can the boy run?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Action verbs & can/cant",
+    "instruction": "Read the sentence and look at the picture. Choose Yes or No.",
+    "objective": "Understands the sentence \"I can run\"",
+    "options": [
+      "Yes, he can.",
+      "No, he can't.",
+      "-",
+      "-"
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The picture shows the boy running. The sentence is correct.",
+      "zh": "图片显示男孩在跑步，句子表述正确。"
+    },
+    "time_limit": "20s",
+    "image": "img/23.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R024",
+    "q": "What are the children doing?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Present continuous (playing)",
+    "instruction": "Look at the picture and choose the correct answer.",
+    "objective": "Identifies the action 'playing with toys'",
+    "options": [
+      "Sleeping",
+      "Eating",
+      "Playing",
+      "Reading"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "They are not sleeping or eating. They are playing with toys.",
+      "zh": "他们没有在睡觉或吃东西，他们在玩玩具。"
+    },
+    "time_limit": "20s",
+    "image": "img/24.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R025",
+    "q": "How many children are dancing?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Present continuous & Numbers",
+    "instruction": "Listen to the audio and choose the correct number.",
+    "objective": "Counts the number of children dancing from audio",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The audio says: \"Look! One, two, three children are dancing.\"",
+      "zh": "音频中说：“看！一、二、三个孩子在跳舞。”"
+    },
+    "time_limit": "20s",
+    "image": "img/25.png",
+    "audio": "audio/25.mp3"
+  },
+  {
+    "_id": "PU0_R029",
+    "q": "Are they playing football?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Present continuous & Actions",
+    "instruction": "Read the sentence and look at the picture. Choose Yes or No.",
+    "objective": "Understands if the action matches the sentence",
+    "options": [
+      "Yes, they are.",
+      "No, they aren't.",
+      "-",
+      "-"
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The children are kicking a ball on the field. They are playing football.",
+      "zh": "孩子们在球场上踢球，他们正在踢足球。"
+    },
+    "time_limit": "20s",
+    "image": "img/29.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R026",
+    "q": "What is this?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Clothes (jacket)",
+    "instruction": "Look at the picture and choose the correct word.",
+    "objective": "Identifies the clothing item 'jacket' from a picture",
+    "options": [
+      "Jeans",
+      "Bag",
+      "Jacket",
+      "T-shirt"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "This is a jacket. We wear it when it is cold.",
+      "zh": "这是一件夹克，天冷的时候我们穿它。"
+    },
+    "time_limit": "20s",
+    "image": "img/26.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R027",
+    "q": "What doesn't the boy want?",
+    "type": "choice",
+    "skill": "listening",
+    "knowledge": "Clothes (socks)",
+    "instruction": "Listen to the audio and choose the correct picture.",
+    "objective": "Identifies the clothing item 'socks' from audio",
+    "options": [
+      "Jeans",
+      "Shoes",
+      "Socks",
+      "Bag"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The audio says: \"I don't want socks. I want shoes.\"",
+      "zh": "音频中说：“我不想要袜子。我想要鞋子。”"
+    },
+    "time_limit": "20s",
+    "image": "img/27.png",
+    "audio": "audio/27.mp3"
+  },
+  {
+    "_id": "PU0_R028",
+    "q": "What do you wear on your body?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Clothes & Body (T-shirt)",
+    "instruction": "Look at the picture. Read the word and choose the correct picture.",
+    "objective": "Matches clothing to the correct body part",
+    "options": [
+      "Jeans",
+      "Hat",
+      "T-shirt",
+      "Shoes"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "This is a T-shirt. We wear it on the top part of our body.",
+      "zh": "这是一件T恤，我们穿在上半身。"
+    },
+    "time_limit": "20s",
+    "image": "img/28.png",
+    "audio": ""
+  },
+  {
+    "_id": "PU0_R030",
+    "q": "How many shoes are there?",
+    "type": "choice",
+    "skill": "reading",
+    "knowledge": "Clothes & Numbers",
+    "instruction": "Look at the picture and count the shoes.",
+    "objective": "Counts the number of shoes in the picture",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "Let's count: one, two, three, four shoes. That's two pairs.",
+      "zh": "我们来数：一、二、三、四只鞋子，那是两双。"
+    },
+    "time_limit": "20s",
+    "image": "img/30.png",
+    "audio": ""
+  }
+]

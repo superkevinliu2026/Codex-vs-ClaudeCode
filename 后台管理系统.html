@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>网易科创思维馆 · 后台管理系统</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary: #4A90D9; --primary-dark: #2E6DA4; --primary-light: #E0EEFF;
+  --red: #E85D5D; --red-light: #FFE0E0;
+  --green: #4CAF50; --green-light: #E8F5E9;
+  --yellow: #FF9800; --yellow-light: #FFF3E0;
+  --gray: #636E72; --gray-light: #B2BEC3; --gray-bg: #F5F6FA;
+  --bg: #F0F2F5; --card: #FFFFFF; --text: #2D3436; --text-light: #636E72;
+  --shadow: 0 2px 8px rgba(0,0,0,0.06); --shadow-lg: 0 4px 20px rgba(0,0,0,0.1);
+  --radius: 12px; --radius-sm: 8px;
+  --font: -apple-system,'PingFang SC','Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;transition:all 0.2s}
+input,select,textarea{font-family:inherit;outline:none;border:1px solid #ddd;border-radius:6px;padding:8px 12px;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(74,144,217,0.1)}
+
+/* ===== LOGIN ===== */
+.login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#4A90D9,#2E6DA4);padding:20px}
+.login-card{background:#fff;border-radius:16px;padding:40px 36px;width:400px;max-width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.login-card .logo{text-align:center;margin-bottom:24px}
+.login-card .logo .icon{width:56px;height:56px;background:linear-gradient(135deg,#4A90D9,#2E6DA4);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:#fff;font-size:28px}
+.login-card .logo h1{font-size:20px;font-weight:700}
+.login-card .logo p{font-size:12px;color:var(--text-light);margin-top:2px}
+.login-card .field{margin-bottom:16px}
+.login-card .field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:var(--text)}
+.login-card .field input{width:100%;padding:10px 14px;font-size:14px}
+.login-card .btn-login{width:100%;padding:12px;border-radius:8px;background:var(--primary);color:#fff;font-size:15px;font-weight:600;margin-top:8px}
+.login-card .btn-login:hover{background:var(--primary-dark)}
+.login-card .login-error{color:var(--red);font-size:12px;text-align:center;margin-top:8px;display:none}
+
+/* ===== LAYOUT ===== */
+.app-layout{display:none;min-height:100vh}
+.app-layout.active{display:flex}
+.sidebar{width:220px;background:var(--primary-dark);color:#fff;display:flex;flex-direction:column;flex-shrink:0}
+.sidebar .brand{padding:20px 16px;border-bottom:1px solid rgba(255,255,255,0.1);text-align:center}
+.sidebar .brand .name{font-size:14px;font-weight:700}
+.sidebar .brand .sub{font-size:10px;opacity:0.7;margin-top:2px}
+.sidebar nav{padding:12px 0;flex:1}
+.sidebar nav .nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13px;cursor:pointer;transition:all 0.2s;color:rgba(255,255,255,0.75)}
+.sidebar nav .nav-item:hover{background:rgba(255,255,255,0.1);color:#fff}
+.sidebar nav .nav-item.active{background:rgba(255,255,255,0.15);color:#fff;font-weight:600;border-left:3px solid #fff}
+.sidebar nav .nav-item i{width:18px;text-align:center;font-size:14px}
+.sidebar .logout{display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid rgba(255,255,255,0.1);font-size:12px;cursor:pointer;color:rgba(255,255,255,0.6)}
+.sidebar .logout:hover{color:#fff}
+
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:#fff;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;flex-shrink:0}
+.topbar .page-title{font-size:18px;font-weight:700}
+.topbar .admin-info{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-light)}
+.topbar .admin-info .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:14px;font-weight:700}
+.content{padding:20px 24px;overflow-y:auto;flex:1}
+
+/* ===== DASHBOARD ===== */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.stat-card .stat-icon{font-size:24px;margin-bottom:6px}
+.stat-card .stat-value{font-size:26px;font-weight:800}
+.stat-card .stat-label{font-size:12px;color:var(--text-light);margin-top:2px}
+.stat-card .stat-change{font-size:11px;margin-top:4px}
+.stat-up{color:var(--green)}.stat-warn{color:var(--yellow)}
+
+.chart-row{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:20px}
+.chart-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.chart-card h3{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+
+.level-bar{display:flex;align-items:center;gap:8px;margin:4px 0}
+.level-bar .l-name{font-size:12px;width:50px;font-weight:600}
+.level-bar .l-track{flex:1;height:22px;background:var(--gray-bg);border-radius:11px;overflow:hidden;position:relative}
+.level-bar .l-fill{height:100%;border-radius:11px;transition:width 0.6s ease;display:flex;align-items:center;padding-left:8px;font-size:11px;color:#fff;font-weight:600}
+.level-bar .l-pct{font-size:11px;color:var(--text-light);width:35px;text-align:right}
+
+.recent-table{width:100%;border-collapse:collapse;font-size:12px}
+.recent-table th{padding:8px 10px;text-align:left;font-weight:600;color:var(--text-light);border-bottom:2px solid #eee}
+.recent-table td{padding:8px 10px;border-bottom:1px solid #f5f5f5}
+.recent-table tr:hover{background:var(--gray-bg)}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-red{background:var(--red-light);color:var(--red)}
+.badge-blue{background:var(--primary-light);color:var(--primary-dark)}
+.badge-green{background:var(--green-light);color:#2E7D32}
+.badge-yellow{background:var(--yellow-light);color:#B8860B}
+.badge-gray{background:var(--gray-bg);color:var(--gray)}
+
+/* ===== STUDENT LIST ===== */
+.list-controls{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.list-controls .search-box{flex:1;min-width:200px;position:relative}
+.list-controls .search-box i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--gray-light);font-size:14px}
+.list-controls .search-box input{padding-left:34px;width:100%}
+.list-controls select{padding:8px 12px;font-size:13px}
+.list-controls .btn-export{padding:8px 16px;border-radius:6px;background:var(--green);color:#fff;font-size:12px;font-weight:600}
+.list-controls .btn-export:hover{background:#43A047}
+
+.data-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.data-table th{background:var(--gray-bg);padding:10px 12px;text-align:left;font-size:12px;font-weight:600;color:var(--text-light);border-bottom:2px solid #eee}
+.data-table td{padding:10px 12px;font-size:13px;border-bottom:1px solid #f5f5f5}
+.data-table tr{cursor:pointer}
+.data-table tr:hover{background:var(--primary-light)}
+.data-table .btn-view{color:var(--primary);font-weight:600;font-size:12px}
+.data-table .btn-view:hover{text-decoration:underline}
+
+/* ===== STUDENT DETAIL ===== */
+.detail-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.detail-header .back-btn{padding:6px 14px;border-radius:6px;background:var(--gray-bg);font-size:12px;font-weight:600;color:var(--text)}
+.detail-header .back-btn:hover{background:#ddd}
+.detail-header h2{font-size:20px;font-weight:700;flex:1}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.detail-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.detail-card h3{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px;color:var(--primary-dark)}
+.detail-card .info-row{display:flex;margin:4px 0;font-size:13px}
+.detail-card .info-row .label{color:var(--text-light);width:80px;flex-shrink:0}
+.detail-card .info-row .value{font-weight:500}
+
+.score-bar{display:flex;align-items:center;gap:8px;margin:4px 0}
+.score-bar .s-name{font-size:12px;width:48px;font-weight:600}
+.score-bar .s-track{flex:1;height:18px;background:var(--gray-bg);border-radius:9px;overflow:hidden}
+.score-bar .s-fill{height:100%;border-radius:9px;transition:width 0.6s;display:flex;align-items:center;padding-left:6px;font-size:10px;color:#fff;font-weight:600}
+.score-bar .s-val{font-size:12px;width:35px;text-align:right;font-weight:700}
+
+.report-link{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:600;margin-top:8px}
+.report-link:hover{background:#C8DDFF}
+
+/* ===== FOLLOW-UP ===== */
+.followup-section{margin-top:14px}
+.followup-status{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.status-btn{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;transition:all 0.2s}
+.status-btn:hover{transform:translateY(-1px)}
+.status-btn.active{border:2px solid var(--primary)}
+.sb-pending{background:var(--gray-bg);color:var(--text)}
+.sb-contacted{background:var(--primary-light);color:var(--primary-dark)}
+.sb-invited{background:var(--yellow-light);color:#B8860B}
+.sb-enrolled{background:var(--green-light);color:#2E7D32}
+.sb-lost{background:var(--red-light);color:var(--red)}
+
+.followup-note textarea{width:100%;min-height:60px;padding:10px;font-size:13px;margin-bottom:8px;resize:vertical}
+.followup-note .btn-save{padding:8px 24px;border-radius:6px;background:var(--primary);color:#fff;font-size:13px;font-weight:600}
+.followup-note .btn-save:hover{background:var(--primary-dark)}
+
+.followup-history{margin-top:12px}
+.followup-history h4{font-size:12px;font-weight:600;color:var(--text-light);margin-bottom:6px}
+.history-item{display:flex;gap:10px;padding:8px 12px;background:var(--gray-bg);border-radius:6px;margin:4px 0;font-size:12px}
+.history-item .h-status{font-weight:700;flex-shrink:0}
+.history-item .h-note{color:var(--text-light);flex:1}
+.history-item .h-time{color:var(--gray-light);font-size:11px;flex-shrink:0}
+
+/* ===== SECTIONS ===== */
+.view-section{display:none}
+.view-section.active{display:block}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .sidebar{width:56px}
+  .sidebar .brand .sub,.sidebar .brand .name,.sidebar nav .nav-item span{display:none}
+  .sidebar nav .nav-item{justify-content:center;padding:10px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .chart-row{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .stats-row{grid-template-columns:1fr}
+  .login-card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="logo">
+      <img src="logo-small.png" style="width:160px;height:auto;margin-bottom:8px" alt="网易科创思维馆">
+      <h1>后台管理系统</h1>
+      <p>网易科创思维馆 · 英语水平智能测评</p>
+    </div>
+    <div class="field">
+      <label>校区账号</label>
+      <input type="text" id="loginUser" placeholder="请输入管理员账号" value="admin">
+    </div>
+    <div class="field">
+      <label>密码</label>
+      <input type="password" id="loginPass" placeholder="请输入密码" value="123456">
+    </div>
+    <button class="btn-login" onclick="handleLogin()">登 录</button>
+    <div class="login-error" id="loginError">账号或密码错误，请重试</div>
+  </div>
+</div>
+
+<!-- ===== APP LAYOUT ===== -->
+<div class="app-layout" id="appLayout">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="logo-icon.png" style="width:100px;height:auto;margin-bottom:4px" alt="网易科创思维馆">
+      <div class="sub">网易科创思维馆</div>
+    </div>
+    <nav>
+      <div class="nav-item active" data-view="dashboard" onclick="switchView('dashboard',this)">
+        <i class="fas fa-chart-simple"></i><span>数据看板</span>
+      </div>
+      <div class="nav-item" data-view="students" onclick="switchView('students',this)">
+        <i class="fas fa-users"></i><span>学员管理</span>
+      </div>
+      <div class="nav-item" data-view="followup" onclick="switchView('followup',this)">
+        <i class="fas fa-phone"></i><span>待跟进</span>
+      </div>
+    </nav>
+    <div class="logout" onclick="handleLogout()">
+      <i class="fas fa-right-from-bracket"></i> 退出登录
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="page-title" id="pageTitle">数据看板</div>
+      <div class="admin-info">
+        <button onclick="fetchStudents()" style="padding:6px 14px;border-radius:6px;background:#E0EEFF;color:#2E6DA4;font-size:12px;font-weight:600;margin-right:12px"><i class="fas fa-sync"></i> 刷新</button>
+        <span id="adminName">管理员</span>
+        <div class="avatar">管</div>
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <div class="view-section active" id="view-dashboard">
+        <div class="stats-row" id="statsRow"></div>
+        <div class="chart-row">
+          <div class="chart-card">
+            <h3><i class="fas fa-chart-bar" style="color:var(--primary)"></i> 级别分布</h3>
+            <div id="levelDistribution"></div>
+          </div>
+          <div class="chart-card">
+            <h3><i class="fas fa-clock" style="color:var(--yellow)"></i> 今日动态</h3>
+            <div id="todayActivity" style="font-size:13px;line-height:1.8"></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-list" style="color:var(--green)"></i> 最近测评</h3>
+          <table class="recent-table" id="recentTable">
+            <thead><tr><th>姓名</th><th>级别</th><th>听说读</th><th>日期</th><th>跟进状态</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== STUDENTS ===== -->
+      <div class="view-section" id="view-students">
+        <div class="list-controls">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="搜索学员姓名、手机号..." oninput="renderStudentList()">
+          </div>
+          <select id="levelFilter" onchange="renderStudentList()">
+            <option value="">全部级别</option>
+            <option value="Starter">Starter</option>
+            <option value="Movers">Movers</option>
+            <option value="Flyers">Flyers</option>
+            <option value="KET">KET</option>
+          </select>
+          <select id="statusFilter" onchange="renderStudentList()">
+            <option value="">全部状态</option>
+            <option value="待联系">待联系</option>
+            <option value="已联系">已联系</option>
+            <option value="已邀约试听">已邀约试听</option>
+            <option value="已报名">已报名</option>
+            <option value="无意向">无意向</option>
+          </select>
+          <button class="btn-export" onclick="exportExcel()"><i class="fas fa-download"></i> 导出Excel</button>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>姓名</th><th>英文名</th><th>年龄</th><th>手机号</th><th>级别</th><th>测评得分</th><th>跟进状态</th><th></th></tr></thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ===== FOLLOW-UP ===== -->
+      <div class="view-section" id="view-followup">
+        <div class="stats-row" style="grid-template-columns:1fr 1fr;margin-bottom:16px">
+          <div class="stat-card"><div class="stat-icon">📞</div><div class="stat-value" id="pendingCount">0</div><div class="stat-label">待跟进学员</div></div>
+          <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value" id="followedToday">0</div><div class="stat-label">今日已跟进</div></div>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>姓名</th><th>手机号</th><th>完成时间</th><th>级别</th><th>跟进状态</th><th></th></tr></thead>
+          <tbody id="followupTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DYNAMIC DATA (loaded from server API) =====
+var STUDENTS = [];
+function fetchStudents(){
+  fetch('/api/results')
+    .then(function(r){return r.json()})
+    .then(function(data){
+      STUDENTS = data || [];
+      renderDashboard();
+      renderStudentList();
+      renderFollowupList();
+    })
+    .catch(function(e){console.log('Fetch error:',e)});
+}
+// Auto-refresh every 30 seconds
+setInterval(fetchStudents, 30000);
+
+// ===== STATE =====
+let currentView = 'dashboard';
+let selectedStudent = null;
+
+// ===== COOKIE UTILITY =====
+function setCookie(name,value,days){let d=new Date();d.setTime(d.getTime()+days*864e5);document.cookie=`${name}=${value};expires=${d.toUTCString()};path=/`}
+function getCookie(name){return document.cookie.split('; ').reduce((r,v)=>{let p=v.split('=');return p[0]===name?p[1]:r},'')}
+
+// ===== LOGIN =====
+function handleLogin(){
+  const u=document.getElementById('loginUser').value;
+  const p=document.getElementById('loginPass').value;
+  if(u==='admin'&&p==='123456'){
+    setCookie('admin_logged','1',1);
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('appLayout').classList.add('active');
+    document.getElementById('adminName').textContent=u;
+    initApp();
+  }else{
+    document.getElementById('loginError').style.display='block';
+  }
+}
+
+function handleLogout(){
+  setCookie('admin_logged','',-1);
+  document.getElementById('appLayout').classList.remove('active');
+  document.getElementById('loginScreen').style.display='flex';
+}
+
+function checkLogin(){
+  if(getCookie('admin_logged')==='1'){
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('appLayout').classList.add('active');
+    initApp();
+  }
+}
+
+// ===== SWITCH VIEW =====
+function switchView(view,el){
+  currentView=view;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.view-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(`view-${view}`).classList.add('active');
+  const titles={dashboard:'数据看板',students:'学员管理',followup:'待跟进'};
+  document.getElementById('pageTitle').textContent=titles[view]||'数据看板';
+  if(view==='students')renderStudentList();
+  if(view==='followup')renderFollowupList();
+}
+
+// ===== RENDER DASHBOARD =====
+function renderDashboard(){
+  const total=STUDENTS.length;
+  const pending=STUDENTS.filter(s=>s.followup==='待联系').length;
+  const today=STUDENTS.filter(s=>s.date==='2026-06-19').length;
+  const enrolled=STUDENTS.filter(s=>s.followup==='已报名').length;
+
+  document.getElementById('statsRow').innerHTML=`
+    <div class="stat-card"><div class="stat-icon">👶</div><div class="stat-value">${total}</div><div class="stat-label">累计测评学员</div><div class="stat-change stat-up">↑ 本周 +3</div></div>
+    <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-value">${today}</div><div class="stat-label">今日测评</div><div class="stat-change">刚刚更新</div></div>
+    <div class="stat-card"><div class="stat-icon">📞</div><div class="stat-value">${pending}</div><div class="stat-label">待跟进</div><div class="stat-change stat-warn">需及时联系</div></div>
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value">${enrolled}</div><div class="stat-label">已报名</div><div class="stat-change stat-up">转化率 ${Math.round(enrolled/total*100)}%</div></div>
+  `;
+
+  // Level distribution
+  const levels=['Starter','Movers','Flyers','KET'];
+  const dist=levels.map(l=>{const c=STUDENTS.filter(s=>s.level===l).length;return{level:l,count:c,pct:Math.round(c/total*100)}});
+  const colors={Starter:'#4CAF50',Movers:'#4A90D9',Flyers:'#FF9800',KET:'#E85D5D'};
+  document.getElementById('levelDistribution').innerHTML=dist.map(d=>`
+    <div class="level-bar"><span class="l-name">${d.level}</span><div class="l-track"><div class="l-fill" style="width:${d.pct}%;background:${colors[d.level]}">${d.count}人</div></div><span class="l-pct">${d.pct}%</span></div>
+  `).join('');
+
+  // Today activity
+  document.getElementById('todayActivity').innerHTML=STUDENTS.filter(s=>s.date==='2026-06-19').map(s=>`<div>🕐 ${s.date} — <strong>${s.name}</strong> (${s.level}) <span class="badge badge-${s.followup==='待联系'?'yellow':s.followup==='已联系'?'blue':s.followup==='已报名'?'green':'gray'}">${s.followup}</span></div>`).join('')||'<div style="color:var(--gray-light)">今日暂无新测评</div>';
+
+  // Recent table
+  const recent=STUDENTS.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  const sBadge={Starter:'badge-green',Movers:'badge-blue',Flyers:'badge-yellow',KET:'badge-red'};
+  const fBadge={待联系:'badge-yellow',已联系:'badge-blue',已邀约试听:'badge-yellow',已报名:'badge-green',无意向:'badge-gray'};
+  document.querySelector('#recentTable tbody').innerHTML=recent.map(s=>`
+    <tr onclick="showStudentDetail(${s.id})">
+      <td><strong>${s.name}</strong></td>
+      <td><span class="badge ${sBadge[s.level]}">${s.level}</span></td>
+      <td>听${s.score.listening} · 说${s.score.speaking} · 读${s.score.reading}</td>
+      <td>${s.date}</td>
+      <td><span class="badge ${fBadge[s.followup]}">${s.followup}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ===== RENDER STUDENT LIST =====
+function renderStudentList(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const lv=document.getElementById('levelFilter').value;
+  const st=document.getElementById('statusFilter').value;
+  const filtered=STUDENTS.filter(s=>
+    (s.name.includes(q)||s.enName.toLowerCase().includes(q)||s.phone.includes(q))&&
+    (!lv||s.level===lv)&&(!st||s.followup===st)
+  );
+  const sBadge={Starter:'badge-green',Movers:'badge-blue',Flyers:'badge-yellow',KET:'badge-red'};
+  const fBadge={待联系:'badge-yellow',已联系:'badge-blue',已邀约试听:'badge-yellow',已报名:'badge-green',无意向:'badge-gray'};
+  document.getElementById('studentTableBody').innerHTML=filtered.map(s=>`
+    <tr onclick="showStudentDetail(${s.id})">
+      <td><strong>${s.name}</strong></td>
+      <td>${s.enName}</td>
+      <td>${s.age}岁</td>
+      <td>${s.phone}</td>
+      <td><span class="badge ${sBadge[s.level]}">${s.level}</span></td>
+      <td>${s.score.listening}/${s.score.speaking}/${s.score.reading}</td>
+      <td><span class="badge ${fBadge[s.followup]}">${s.followup}</span></td>
+      <td style="text-align:right"><span class="btn-view">查看 <i class="fas fa-chevron-right"></i></span></td>
+    </tr>
+  `).join('');
+}
+
+// ===== RENDER FOLLOW-UP LIST =====
+function renderFollowupList(){
+  const pending=STUDENTS.filter(s=>s.followup==='待联系');
+  const fBadge={待联系:'badge-yellow',已联系:'badge-blue',已邀约试听:'badge-yellow',已报名:'badge-green',无意向:'badge-gray'};
+  document.getElementById('pendingCount').textContent=pending.length;
+  document.getElementById('followedToday').textContent=STUDENTS.filter(s=>s.notes.length>0&&s.notes[s.notes.length-1].time.startsWith('2026-06-19')).length;
+  document.getElementById('followupTableBody').innerHTML=pending.map(s=>`
+    <tr onclick="showStudentDetail(${s.id})">
+      <td><strong>${s.name}</strong></td>
+      <td>${s.phone}</td>
+      <td>${s.date}</td>
+      <td><span class="badge badge-${s.level==='Starter'?'green':s.level==='Movers'?'blue':s.level==='Flyers'?'yellow':'red'}">${s.level}</span></td>
+      <td><span class="badge ${fBadge[s.followup]}">${s.followup}</span></td>
+      <td style="text-align:right"><span class="btn-view"><i class="fas fa-phone"></i> 立即联系</span></td>
+    </tr>
+  `).join('');
+}
+
+// ===== STUDENT DETAIL =====
+function showStudentDetail(id){
+  const s=STUDENTS.find(x=>x.id===id);
+  if(!s)return;
+  selectedStudent=s;
+
+  const detailView=document.createElement('div');
+  detailView.id='detailOverlay';
+  detailView.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.3);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto';
+  detailView.onclick=e=>{if(e.target===detailView)detailView.remove()};
+
+  const fBadge={待联系:'badge-yellow',已联系:'badge-blue',已邀约试听:'badge-yellow',已报名:'badge-green',无意向:'badge-gray'};
+
+  const historyHTML=s.notes.length?s.notes.map(n=>`
+    <div class="history-item"><span class="h-status">${n.status}</span><span class="h-note">${n.note}</span><span class="h-time">${n.time}</span></div>
+  `).join(''):'<div style="color:var(--gray-light);font-size:12px">暂无跟进记录</div>';
+
+  const statuses=['待联系','已联系','已邀约试听','已报名','无意向'];
+  const statusBtns=statuses.map(st=>`<button class="status-btn sb-${st==='待联系'?'pending':st==='已联系'?'contacted':st==='已邀约试听'?'invited':st==='已报名'?'enrolled':'lost'} ${s.followup===st?'active':''}" onclick="updateFollowupStatus(${s.id},'${st}')">${st}</button>`).join('');
+
+  const avgScore=Math.round((s.score.listening+s.score.speaking+s.score.reading)/3);
+  scoreColor=v=>v>=80?'var(--green)':v>=60?'var(--yellow)':'var(--red)';
+
+  detailView.innerHTML=`
+    <div style="background:#fff;border-radius:16px;width:820px;max-width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2)">
+      <div style="padding:20px 24px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button onclick="document.getElementById('detailOverlay').remove()" style="padding:6px 14px;border-radius:6px;background:var(--gray-bg);font-size:12px;font-weight:600"><i class="fas fa-arrow-left"></i> 返回</button>
+          <h2 style="font-size:18px;font-weight:700">${s.name} <span style="font-weight:400;font-size:13px;color:var(--text-light)">${s.enName}</span></h2>
+        </div>
+        <span class="badge ${fBadge[s.followup]}" style="font-size:12px">${s.followup}</span>
+      </div>
+      <div style="padding:20px 24px">
+        <div class="detail-grid">
+          <div class="detail-card">
+            <h3><i class="fas fa-user"></i> 基本信息</h3>
+            <div class="info-row"><span class="label">中文名</span><span class="value">${s.name}</span></div>
+            <div class="info-row"><span class="label">英文名</span><span class="value">${s.enName}</span></div>
+            <div class="info-row"><span class="label">年龄</span><span class="value">${s.age}岁</span></div>
+            <div class="info-row"><span class="label">手机号</span><span class="value">${s.phone}</span></div>
+            <div class="info-row"><span class="label">测评日期</span><span class="value">${s.date}</span></div>
+          </div>
+          <div class="detail-card">
+            <h3><i class="fas fa-chart-pie"></i> 测评结果</h3>
+            <div class="info-row"><span class="label">最终等级</span><span class="value"><span class="badge badge-${s.level==='Starter'?'green':s.level==='Movers'?'blue':s.level==='Flyers'?'yellow':'red'}">${s.level}</span></span></div>
+            <div style="margin:8px 0"></div>
+            ${['listening','speaking','reading'].map(t=>`<div class="score-bar"><span class="s-name">${t==='listening'?'听力':t==='speaking'?'口语':'阅读'}</span><div class="s-track"><div class="s-fill" style="width:${s.score[t]}%;background:${scoreColor(s.score[t])}"></div></div><span class="s-val" style="color:${scoreColor(s.score[t])}">${s.score[t]}</span></div>`).join('')}
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #eee">
+              <div class="info-row"><span class="label">综合得分</span><span class="value" style="font-size:18px;font-weight:800;color:${scoreColor(avgScore)}">${avgScore}</span></div>
+            </div>
+            <button class="report-link" onclick="alert('查看完整报告功能将在后续版本实现')"><i class="fas fa-file-alt"></i> 查看完整报告</button>
+          </div>
+        </div>
+
+        <h3 style="font-size:14px;font-weight:700;margin:12px 0 8px;display:flex;align-items:center;gap:6px;color:var(--primary-dark)"><i class="fas fa-phone"></i> 跟进管理</h3>
+        <div class="detail-card" style="margin-bottom:16px">
+          <div class="followup-section">
+            <div class="followup-status">${statusBtns}</div>
+            <div class="followup-note">
+              <textarea id="followupNoteInput" placeholder="输入跟进备注内容..." style="width:100%"></textarea>
+              <button class="btn-save" onclick="saveFollowupNote(${s.id})"><i class="fas fa-save"></i> 保存跟进</button>
+            </div>
+            <div class="followup-history">
+              <h4>跟进历史</h4>
+              ${historyHTML}
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:14px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:6px;color:var(--primary-dark)"><i class="fas fa-clock-rotate-left"></i> 推荐课程</h3>
+        <div class="detail-card">
+          ${(()=>{const rec={Starter:['英语启蒙班（4-5岁·¥2,980）','自然拼读班（5-6岁·¥3,680）'],Movers:['英语表达班（6-7岁·¥4,280）','英语+编程融合课（6-8岁·¥5,280）'],Flyers:['英语进阶班（7-8岁·¥4,980）'],KET:['KET备考班（8-10岁·¥6,800）']};return (rec[s.level]||['待匹配']).map(c=>`<div style="padding:8px 10px;background:var(--primary-light);border-radius:6px;margin:4px 0;font-size:13px"><i class="fas fa-graduation-cap" style="color:var(--primary);margin-right:6px"></i>${c}</div>`).join('')})()}
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(detailView);
+}
+
+// ===== UPDATE FOLLOW-UP =====
+function updateFollowupStatus(id,status){
+  if(window._updating)return;
+  window._updating=true;
+  fetch('/api/results/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({followup:status})})
+    .then(function(){
+      var s=STUDENTS.find(function(x){return x.id===id});
+      if(s)s.followup=status;
+      renderDashboard();
+      renderStudentList();
+      renderFollowupList();
+      var overlay=document.getElementById('detailOverlay');
+      if(overlay){overlay.remove();showStudentDetail(id);}
+    })
+    .catch(function(){})
+    .then(function(){window._updating=false});
+}
+
+function saveFollowupNote(id){
+  var s=STUDENTS.find(function(x){return x.id===id});
+  if(!s)return;
+  var note=document.getElementById('followupNoteInput').value.trim();
+  if(!note){alert('请输入跟进备注');return}
+  fetch('/api/results/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({followup:s.followup,note:note})})
+    .then(function(){
+      s.notes.push({status:s.followup,note:note,time:new Date().toISOString().slice(0,16).replace('T',' ')});
+      document.getElementById('followupNoteInput').value='';
+      var overlay=document.getElementById('detailOverlay');
+      if(overlay){overlay.remove();showStudentDetail(id);}
+      renderDashboard();renderStudentList();renderFollowupList();
+    })
+    .catch(function(){});
+}
+
+// ===== EXPORT =====
+function exportExcel(){
+  let csv='姓名,英文名,年龄,手机号,级别,听力,口语,阅读,测评日期,跟进状态\n';
+  STUDENTS.forEach(s=>{csv+=`${s.name},${s.enName},${s.age},${s.phone},${s.level},${s.score.listening},${s.score.speaking},${s.score.reading},${s.date},${s.followup}\n`});
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`学员数据_${new Date().toISOString().slice(0,10)}.csv`;a.click();
+  alert('✅ 导出成功！');
+}
+
+// ===== INIT =====
+function initApp(){
+  fetchStudents();
+}
+checkLogin();
+</script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>后台管理系统 · 结构图</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/white.css">
+<style>
+:root{--blue:#4A90D9;--blue-dark:#2E6DA4;--blue-light:#E0EEFF;--red:#E85D5D;--green:#4CAF50;--yellow:#FF9800;--bg:#F0F2F5;--text:#2D3436;--text-light:#636E72}
+.reveal{background:var(--bg);font-family:-apple-system,'PingFang SC','Noto Sans SC',sans-serif}
+.reveal h1,.reveal h2,.reveal h3{text-transform:none}
+.reveal h1{color:var(--blue-dark);font-size:2.2em;font-weight:800}
+.reveal h2{color:var(--blue-dark);font-size:1.4em;font-weight:700;margin-bottom:0.3em}
+.reveal h3{color:var(--text);font-size:1em;font-weight:600}
+.reveal p,.reveal li{color:var(--text)}
+.reveal .slides{text-align:left}
+.reveal .slides section{padding:15px 25px}
+
+.title-slide{text-align:center;padding-top:1em}
+.title-slide h1{margin-top:0.3em}
+.title-slide .bar{width:80px;height:4px;background:var(--blue);margin:0.8em auto;border-radius:2px}
+
+.badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:0.65em;font-weight:600;margin:2px}
+.badge-blue{background:var(--blue-light);color:var(--blue-dark)}
+.badge-green{background:#E8F5E9;color:#2E7D32}
+.badge-red{background:#FFE0E0;color:var(--red)}
+.badge-yellow{background:#FFF3E0;color:#B8860B}
+
+.role-header{border-radius:8px;padding:6px 14px;font-weight:700;font-size:0.8em;text-align:center;margin-bottom:8px;color:#fff}
+.role-blue{background:var(--blue)}
+.role-green{background:var(--green)}
+
+.m-grid{display:grid;gap:8px;margin:8px 0}
+.mc2{grid-template-columns:1fr 1fr}
+.mc3{grid-template-columns:1fr 1fr 1fr}
+.mc4{grid-template-columns:repeat(4,1fr)}
+
+.card{background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border:1px solid #eee;transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card .ci{font-size:1.5em;text-align:center;margin-bottom:4px}
+.card .ct{font-size:0.72em;font-weight:700;text-align:center}
+.card .cd{font-size:0.6em;color:var(--text-light);text-align:center;margin-top:3px;line-height:1.3}
+.card.bb-blue{border-top:3px solid var(--blue)}
+.card.bb-green{border-top:3px solid var(--green)}
+.card.bb-red{border-top:3px solid var(--red)}
+.card.bb-yellow{border-top:3px solid var(--yellow)}
+
+.flow-row{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0;flex-wrap:wrap}
+.flow-step{background:#fff;border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,0.06);border:1px solid #eee;font-size:0.65em;font-weight:600;text-align:center;min-width:48px}
+.flow-arrow{font-size:1em;color:var(--text-light)}
+.fs-blue{border-left:3px solid var(--blue)}
+.fs-green{border-left:3px solid var(--green)}
+
+.detail-card{background:#fff;border-radius:10px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border:1px solid #eee;margin:5px 0}
+.detail-card h4{font-size:0.7em;font-weight:700;margin-bottom:4px}
+.detail-card ul{margin:0;padding-left:16px}
+.detail-card li{font-size:0.6em;margin:2px 0;line-height:1.4}
+.detail-card .row{display:flex;margin:2px 0;font-size:0.6em}
+.detail-card .row .lb{color:var(--text-light);width:70px;flex-shrink:0}
+
+.data-flow{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.dflow{display:flex;align-items:center;gap:6px;font-size:0.6em;padding:4px 8px;background:#fff;border-radius:4px}
+.dflow .src{font-weight:700;color:var(--blue);min-width:50px;text-align:right}
+.dflow .dst{font-weight:700;color:var(--blue-dark);min-width:60px}
+.dflow .via{color:var(--text-light);flex:1}
+.dflow .arr{color:var(--text-light)}
+
+.status-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.s-item{background:#fff;border-radius:6px;padding:8px 6px;border:1px solid #eee;text-align:center;font-size:0.58em}
+.s-item .si{font-size:1.3em}
+.s-item .st{font-weight:600;margin:2px 0}
+
+.flow-v{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0}
+.flow-v .step{background:#fff;border-radius:8px;padding:6px 14px;border:1px solid #eee;font-size:0.6em;font-weight:600;text-align:center;width:100%;max-width:300px}
+.flow-v .step.sb-blue{border-left:3px solid var(--blue)}
+.flow-v .step.sb-green{border-left:3px solid var(--green)}
+.flow-v .step.sb-red{border-left:3px solid var(--red)}
+.flow-v .arr{color:var(--text-light);font-size:0.8em}
+
+@media(max-width:768px){
+  .mc4{grid-template-columns:1fr 1fr}
+  .mc3{grid-template-columns:1fr}
+  .mc2{grid-template-columns:1fr}
+  .status-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ===== SLIDE 1: TITLE ===== -->
+<section class="title-slide">
+  <div style="font-size:3em;">🧠</div>
+  <h1>后台管理系统</h1>
+  <p style="color:var(--text-light);font-size:1.1em;">系统结构图</p>
+  <div class="bar"></div>
+  <p style="color:var(--text-light);font-size:0.7em;">网易科创思维馆 · 英语水平智能测评系统</p>
+  <div style="margin-top:1em;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+    <span class="badge badge-blue">🔵 登录页</span>
+    <span class="badge badge-green">📊 数据看板</span>
+    <span class="badge badge-yellow">👥 学员管理</span>
+    <span class="badge badge-red">📞 待跟进</span>
+  </div>
+  <p style="color:var(--text-light);font-size:0.5em;margin-top:2em;">v1.0 · 2026.06</p>
+</section>
+
+<!-- ===== SLIDE 2: SYSTEM ARCHITECTURE ===== -->
+<section>
+  <h2>🏗️ 系统架构总览</h2>
+  <div style="margin:15px 0">
+    <div class="flow-row">
+      <div class="flow-step fs-blue">🔐 登录页</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step fs-blue">📊 数据看板</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step fs-blue">👥 学员管理</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step fs-blue">📞 待跟进</div>
+    </div>
+  </div>
+  <div class="mc4 m-grid">
+    <div class="card bb-blue">
+      <div class="ci">🔐</div>
+      <div class="ct">登录页</div>
+      <div class="cd">管理员账号密码<br>Cookie 保持登录</div>
+    </div>
+    <div class="card bb-green">
+      <div class="ci">📊</div>
+      <div class="ct">数据看板</div>
+      <div class="cd">统计卡片·级别分布<br>今日动态·最近测评</div>
+    </div>
+    <div class="card bb-yellow">
+      <div class="ci">👥</div>
+      <div class="ct">学员管理</div>
+      <div class="cd">搜索·筛选·导出<br>点击查看详情</div>
+    </div>
+    <div class="card bb-red">
+      <div class="ci">📞</div>
+      <div class="ct">待跟进</div>
+      <div class="cd">待联系学员汇总<br>一键进入跟进</div>
+    </div>
+  </div>
+  <div class="detail-card" style="text-align:center;margin-top:10px;">
+    <span style="font-size:0.6em;color:var(--text-light);">
+      学员详情弹窗（公共模块） — 从学员管理或待跟进均可进入
+    </span>
+  </div>
+</section>
+
+<!-- ===== SLIDE 3: LOGIN + DASHBOARD ===== -->
+<section>
+  <h2>🔐 登录页 & 📊 数据看板</h2>
+  <div class="mc2 m-grid">
+    <div class="detail-card">
+      <h4 style="color:var(--blue);">🔐 登录页</h4>
+      <div class="row"><span class="lb">访问方式</span><span>独立页面，与前端分离</span></div>
+      <div class="row"><span class="lb">默认账号</span><span>admin</span></div>
+      <div class="row"><span class="lb">默认密码</span><span>123456</span></div>
+      <div class="row"><span class="lb">保持登录</span><span>Cookie 1天有效</span></div>
+      <div class="row"><span class="lb">退出</span><span>侧边栏底部退出按钮</span></div>
+    </div>
+    <div class="detail-card">
+      <h4 style="color:var(--green);">📊 数据看板</h4>
+      <p style="font-size:0.65em;font-weight:600;margin-bottom:4px;">统计卡片（4个）</p>
+      <ul>
+        <li>累计测评学员数</li>
+        <li>今日测评数</li>
+        <li>待跟进学员数</li>
+        <li>已报名数 + 转化率</li>
+      </ul>
+      <p style="font-size:0.65em;font-weight:600;margin:6px 0 4px;">下方区域</p>
+      <ul>
+        <li>级别分布条形图（Starter→KET）</li>
+        <li>今日动态列表</li>
+        <li>最近6条测评记录表</li>
+      </ul>
+    </div>
+  </div>
+  <div class="detail-card" style="text-align:center;background:var(--blue-light);border:1px solid var(--blue);">
+    <span style="font-size:0.65em;color:var(--blue-dark);">
+      💡 登录后首页即为数据看板，老师可快速了解校区整体情况
+    </span>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4: STUDENT MANAGEMENT ===== -->
+<section>
+  <h2>👥 学员管理</h2>
+  <div class="flow-row">
+    <div class="flow-step fs-blue">🔍 搜索过滤</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step fs-blue">📋 学员列表</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step fs-blue">👤 点击详情</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step fs-blue">📤 导出CSV</div>
+  </div>
+  <div class="mc2 m-grid">
+    <div class="detail-card">
+      <h4>🔍 搜索与筛选</h4>
+      <ul>
+        <li><strong>关键词搜索</strong> — 姓名 / 英文名 / 手机号</li>
+        <li><strong>级别筛选</strong> — Starter / Movers / Flyers / KET</li>
+        <li><strong>状态筛选</strong> — 5种跟进状态</li>
+        <li><strong>实时过滤</strong> — 输入即搜，无需点击</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h4>📋 学员表格列</h4>
+      <ul>
+        <li>姓名 / 英文名 / 年龄</li>
+        <li>手机号（← 家长联系方式）</li>
+        <li>测评级别（徽章显示）</li>
+        <li>听说读三维得分</li>
+        <li>跟进状态（徽章显示）</li>
+        <li>「查看」操作按钮</li>
+      </ul>
+    </div>
+  </div>
+  <div class="detail-card">
+    <h4>📤 导出CSV</h4>
+    <p style="font-size:0.6em;margin:0;">
+      点击「导出Excel」→ 下载 CSV 文件（UTF-8 编码，Excel 可直接打开）→ 包含全部学员数据
+    </p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 5: STUDENT DETAIL ===== -->
+<section>
+  <h2>👤 学员详情弹窗</h2>
+  <div class="mc2 m-grid">
+    <div class="detail-card" style="border-left:3px solid var(--blue);">
+      <h4>基本信息</h4>
+      <div class="row"><span class="lb">中文名</span><span>注册时填写</span></div>
+      <div class="row"><span class="lb">英文名</span><span>注册时填写（选填）</span></div>
+      <div class="row"><span class="lb">年龄</span><span>决定测评时长</span></div>
+      <div class="row"><span class="lb">手机号</span><span style="color:var(--blue);font-weight:700;">← 联系家长</span></div>
+      <div class="row"><span class="lb">测评日期</span><span>完成测评时间</span></div>
+    </div>
+    <div class="detail-card" style="border-left:3px solid var(--yellow);">
+      <h4>测评结果</h4>
+      <ul>
+        <li><strong>最终等级</strong> — Starter / Movers / Flyers / KET</li>
+        <li><strong>听力得分</strong> — 进度条（0-100分）</li>
+        <li><strong>口语得分</strong> — 进度条（0-100分）</li>
+        <li><strong>阅读得分</strong> — 进度条（0-100分）</li>
+        <li>≥80🟢 / ≥60🟡 / &lt;60🔴</li>
+        <li>综合平均分 + 查看完整报告入口</li>
+      </ul>
+    </div>
+  </div>
+  <div class="detail-card" style="border-left:3px solid var(--green);">
+    <h4>推荐课程（按等级自动匹配）</h4>
+    <div class="mc4 m-grid" style="gap:4px;">
+      <div style="background:var(--blue-light);border-radius:6px;padding:6px;text-align:center;font-size:0.55em;">
+        <strong>Starter</strong><br>英语启蒙班<br>自然拼读班
+      </div>
+      <div style="background:#E0FFE0;border-radius:6px;padding:6px;text-align:center;font-size:0.55em;">
+        <strong>Movers</strong><br>英语表达班<br>英语+编程融合课
+      </div>
+      <div style="background:#FFF3E0;border-radius:6px;padding:6px;text-align:center;font-size:0.55em;">
+        <strong>Flyers</strong><br>英语进阶班
+      </div>
+      <div style="background:#FFE0E0;border-radius:6px;padding:6px;text-align:center;font-size:0.55em;">
+        <strong>KET</strong><br>KET备考班
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6: FOLLOW-UP MANAGEMENT ===== -->
+<section>
+  <h2>📞 跟进管理</h2>
+  <div class="status-grid">
+    <div class="s-item" style="border-left:3px solid #B2BEC3;">
+      <div class="si">🕐</div>
+      <div class="st">待联系</div>
+      <div style="color:var(--text-light);">初始状态</div>
+    </div>
+    <div class="s-item" style="border-left:3px solid var(--blue);">
+      <div class="si">📞</div>
+      <div class="st">已联系</div>
+      <div style="color:var(--text-light);">已电话/微信沟通</div>
+    </div>
+    <div class="s-item" style="border-left:3px solid var(--yellow);">
+      <div class="si">📅</div>
+      <div class="st">已邀约试听</div>
+      <div style="color:var(--text-light);">已邀约到校体验</div>
+    </div>
+    <div class="s-item" style="border-left:3px solid var(--green);">
+      <div class="si">✅</div>
+      <div class="st">已报名</div>
+      <div style="color:var(--text-light);">成功转化</div>
+    </div>
+    <div class="s-item" style="border-left:3px solid var(--red);">
+      <div class="si">❌</div>
+      <div class="st">无意向</div>
+      <div style="color:var(--text-light);">暂时放弃</div>
+    </div>
+  </div>
+
+  <div class="flow-v">
+    <div class="step sb-blue">选择跟进状态（6选1）</div>
+    <div class="arr">↓</div>
+    <div class="step sb-green">填写跟进备注（沟通内容）</div>
+    <div class="arr">↓</div>
+    <div class="step sb-blue">点击保存</div>
+    <div class="arr">↓</div>
+    <div class="step sb-green">自动追加到跟进历史时间线</div>
+    <div class="arr">↓</div>
+    <div class="step sb-blue">状态更新 → 看板/列表同步刷新</div>
+  </div>
+
+  <div class="detail-card" style="margin-top:8px;">
+    <div class="row"><span class="lb">跟进历史</span><span>按时间倒序展示，含状态+备注+时间戳</span></div>
+    <div class="row"><span class="lb">数据联动</span><span>状态变更后→看板/学员列表/待跟进同步更新</span></div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 7: FOLLOW-UP VIEW ===== -->
+<section>
+  <h2>📞 待跟进视图 — 销售工作台</h2>
+  <div class="mc2 m-grid">
+    <div class="detail-card" style="text-align:center;">
+      <div style="font-size:2em;margin-bottom:4px;">📞</div>
+      <div style="font-size:1.2em;font-weight:800;color:var(--blue);" id="pendingCountDisplay">4</div>
+      <div style="font-size:0.7em;color:var(--text-light);">待跟进学员</div>
+    </div>
+    <div class="detail-card" style="text-align:center;">
+      <div style="font-size:2em;margin-bottom:4px;">✅</div>
+      <div style="font-size:1.2em;font-weight:800;color:var(--green);">2</div>
+      <div style="font-size:0.7em;color:var(--text-light);">今日已跟进</div>
+    </div>
+  </div>
+  <div class="detail-card">
+    <h4>学员列表（仅显示「待联系」状态）</h4>
+    <ul>
+      <li>姓名 / 手机号（一键复制）</li>
+      <li>测评完成时间</li>
+      <li>测评级别</li>
+      <li>「📞 立即联系」入口 → 直接跳转学员详情</li>
+    </ul>
+  </div>
+  <div class="detail-card" style="background:#FFF8E0;border:1px solid var(--yellow);">
+    <p style="font-size:0.6em;margin:0;color:#B8860B;">
+      💡 销售老师的每日工作台：进入 → 查看待联系 → 打电话 → 更新状态 → 记录备注 → 下一人
+    </p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 8: DATA FLOW ===== -->
+<section>
+  <h2>🔗 前后端数据关联</h2>
+  <div class="mc2 m-grid">
+    <div class="detail-card">
+      <h4 style="color:var(--blue);">🔵 前端（学生端）→ 后端</h4>
+      <div class="data-flow">
+        <div class="dflow"><span class="src">注册页</span><span class="arr">→</span><span class="via">家长手机号（必填）</span><span class="arr">→</span><span class="dst">工作台学员列表</span></div>
+        <div class="dflow"><span class="src">注册页</span><span class="arr">→</span><span class="via">学生基本信息</span><span class="arr">→</span><span class="dst">学员详情页</span></div>
+        <div class="dflow"><span class="src">报告页</span><span class="arr">→</span><span class="via">测评等级+三维得分</span><span class="arr">→</span><span class="dst">学员详情页</span></div>
+        <div class="dflow"><span class="src">报告页</span><span class="arr">→</span><span class="via">课程匹配结果</span><span class="arr">→</span><span class="dst">推荐课程展示</span></div>
+      </div>
+    </div>
+    <div class="detail-card">
+      <h4 style="color:var(--green);">🟢 后端操作</h4>
+      <div class="data-flow">
+        <div class="dflow"><span class="src" style="color:var(--green);">工作台</span><span class="arr">→</span><span class="via">点击学员行</span><span class="arr">→</span><span class="dst" style="color:var(--green);">学员详情弹窗</span></div>
+        <div class="dflow"><span class="src" style="color:var(--green);">详情页</span><span class="arr">→</span><span class="via">选择跟进状态</span><span class="arr">→</span><span class="dst" style="color:var(--green);">更新学员状态</span></div>
+        <div class="dflow"><span class="src" style="color:var(--green);">详情页</span><span class="arr">→</span><span class="via">填写备注→保存</span><span class="arr">→</span><span class="dst" style="color:var(--green);">追加跟进历史</span></div>
+        <div class="dflow"><span class="src" style="color:var(--green);">详情页</span><span class="arr">→</span><span class="via">复制手机号</span><span class="arr">→</span><span class="dst" style="color:var(--green);">联系家长</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:8px;background:var(--blue-light);border-radius:8px;margin-top:6px;">
+    <span style="font-size:0.65em;font-weight:600;color:var(--blue-dark);">
+      🔗 完整链路：家长扫码 → 注册(含手机号) → 测评 → 报告 → 老师查看 → 跟进 → 转化
+    </span>
+  </div>
+</section>
+
+<!-- ===== SLIDE 9: DEMO DATA ===== -->
+<section>
+  <h2>📊 Demo 数据一览</h2>
+  <div class="detail-card">
+    <h4>12 条示例学员数据分布</h4>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin:6px 0;">
+      <div><span class="badge badge-green">Starter 5人</span></div>
+      <div><span class="badge badge-blue">Movers 3人</span></div>
+      <div><span class="badge badge-yellow">Flyers 3人</span></div>
+      <div><span class="badge badge-red">KET 1人</span></div>
+    </div>
+    <div style="margin-top:6px;">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <span class="badge" style="background:#F0F0F0;">待联系 4人</span>
+        <span class="badge badge-blue">已联系 2人</span>
+        <span class="badge badge-yellow">已邀约试听 2人</span>
+        <span class="badge badge-green">已报名 2人</span>
+        <span class="badge badge-red">无意向 1人</span>
+      </div>
+    </div>
+  </div>
+  <div class="mc2 m-grid">
+    <div class="detail-card">
+      <h4>示例学员</h4>
+      <ul>
+        <li>李明 · 5岁 · Starter · 待联系</li>
+        <li>赵雨桐 · 4岁 · Starter · 已报名（有3条跟进历史）</li>
+        <li>张子轩 · 7岁 · Flyers · 已邀约试听</li>
+        <li>刘子涵 · 8岁 · KET · 无意向（有2条跟进历史）</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h4>覆盖维度</h4>
+      <ul>
+        <li>年龄：4-8岁全覆盖</li>
+        <li>级别：S/M/F/K 四级全</li>
+        <li>状态：5种跟进状态全</li>
+        <li>分数梯度：40-92分不等</li>
+        <li>跟进历史：0-3条不等</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 10: SUMMARY ===== -->
+<section>
+  <h2>🎯 总结</h2>
+  <div class="mc2 m-grid">
+    <div class="detail-card" style="text-align:center;">
+      <div style="font-size:2em;">🔐 + 📊</div>
+      <h4 style="margin:6px 0;">登录 → 看板</h4>
+      <p style="font-size:0.6em;color:var(--text-light);">管理员登录 · 数据总览 · 级别分布</p>
+    </div>
+    <div class="detail-card" style="text-align:center;">
+      <div style="font-size:2em;">👥 + 👤</div>
+      <h4 style="margin:6px 0;">学员管理 → 详情</h4>
+      <p style="font-size:0.6em;color:var(--text-light);">搜索筛选 · 测评报告 · 推荐课程</p>
+    </div>
+    <div class="detail-card" style="text-align:center;">
+      <div style="font-size:2em;">📞 + 📝</div>
+      <h4 style="margin:6px 0;">跟进 → 转化</h4>
+      <p style="font-size:0.6em;color:var(--text-light);">6种状态 · 备注历史 · 全链路追踪</p>
+    </div>
+    <div class="detail-card" style="text-align:center;">
+      <div style="font-size:2em;">📤 + 🔄</div>
+      <h4 style="margin:6px 0;">导出 → 闭环</h4>
+      <p style="font-size:0.6em;color:var(--text-light);">CSV导出 · 前后端数据联动</p>
+    </div>
+  </div>
+  <div style="background:var(--blue);border-radius:10px;padding:10px 16px;text-align:center;margin-top:8px;">
+    <p style="color:#fff;font-size:0.7em;margin:0;">
+      🧠 英语水平智能测评系统 · 后台管理 · 网易科创思维馆 · v1.0
+    </p>
+  </div>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.js"></script>
+<script>Reveal.initialize({controls:true,progress:true,center:true,hash:true,slideNumber:'c/t',transition:'slide',width:1200,height:700,margin:0.06,plugins:[]})</script>
+</body>
+</html>
